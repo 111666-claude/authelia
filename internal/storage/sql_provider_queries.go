@@ -758,6 +758,12 @@ const (
 		SET revoked = TRUE
 		WHERE revoked = FALSE AND subject IN (SELECT identifier FROM %s WHERE username = ?);`
 
+	queryFmtRevokeOAuth2ConsentPreConfigurationsByUsernameAndClientID = `
+		UPDATE %s
+		SET revoked = TRUE
+		WHERE revoked = FALSE AND client_id = ?
+			AND subject IN (SELECT identifier FROM %s WHERE username = ?);`
+
 	queryFmtInsertOAuth2ConsentPreConfiguration = `
 		INSERT INTO %s (client_id, subject, created_at, expires_at, revoked, scopes, audience, resource, requested_claims, signature_claims, granted_claims)
 		VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);`
@@ -777,6 +783,12 @@ const (
 		UPDATE %s
 		SET expires_at = ?
 		WHERE expires_at > ? AND subject IN (SELECT identifier FROM %s WHERE username = ?);`
+
+	queryFmtExpireOAuth2ConsentSessionsByUsernameAndClientID = `
+		UPDATE %s
+		SET expires_at = ?
+		WHERE expires_at > ? AND client_id = ?
+			AND subject IN (SELECT identifier FROM %s WHERE username = ?);`
 
 	queryFmtInsertOAuth2ConsentSession = `
 		INSERT INTO %s (challenge_id, client_id, subject, binding, authorized, granted, requested_at, expires_at, responded_at,
@@ -914,6 +926,52 @@ const (
 		UPDATE %s
 		SET active = FALSE, revoked = TRUE
 		WHERE (active = TRUE OR revoked = FALSE) AND subject IN (SELECT identifier FROM %s WHERE username = ?);`
+
+	queryFmtRevokeOAuth2SessionsByUsernameAndClientID = `
+		UPDATE %s
+		SET active = FALSE, revoked = TRUE
+		WHERE client_id = ? AND (active = TRUE OR revoked = FALSE)
+			AND subject IN (SELECT identifier FROM %s WHERE username = ?);`
+
+	queryFmtSelectOAuth2AuthorizedClients = `
+		SELECT client_id, activity_at, scopes, is_consent
+		FROM (
+			SELECT client_id AS client_id, requested_at AS activity_at, requested_scopes AS scopes, 0 AS is_consent
+			FROM %[1]s
+			WHERE active = TRUE AND revoked = FALSE AND client_id <> ''
+				AND subject IN (SELECT identifier FROM %[7]s WHERE username = ?)
+			UNION ALL
+			SELECT client_id, requested_at, requested_scopes, 0
+			FROM %[2]s
+			WHERE active = TRUE AND revoked = FALSE AND client_id <> ''
+				AND subject IN (SELECT identifier FROM %[7]s WHERE username = ?)
+			UNION ALL
+			SELECT client_id, requested_at, requested_scopes, 0
+			FROM %[3]s
+			WHERE active = TRUE AND revoked = FALSE AND client_id <> ''
+				AND subject IN (SELECT identifier FROM %[7]s WHERE username = ?)
+			UNION ALL
+			SELECT client_id, requested_at, requested_scopes, 0
+			FROM %[4]s
+			WHERE active = TRUE AND revoked = FALSE AND client_id <> ''
+				AND subject IN (SELECT identifier FROM %[7]s WHERE username = ?)
+			UNION ALL
+			SELECT client_id, requested_at, requested_scopes, 0
+			FROM %[5]s
+			WHERE active = TRUE AND revoked = FALSE AND client_id <> ''
+				AND subject IN (SELECT identifier FROM %[7]s WHERE username = ?)
+			UNION ALL
+			SELECT client_id, requested_at, requested_scopes, 0
+			FROM %[6]s
+			WHERE active = TRUE AND revoked = FALSE AND client_id <> ''
+				AND subject IN (SELECT identifier FROM %[7]s WHERE username = ?)
+			UNION ALL
+			SELECT client_id, created_at, scopes, 1
+			FROM %[8]s
+			WHERE revoked = FALSE AND (expires_at IS NULL OR expires_at >= ?) AND client_id <> ''
+				AND subject IN (SELECT identifier FROM %[7]s WHERE username = ?)
+		) AS authorized_clients
+		ORDER BY activity_at DESC;`
 
 	queryFmtDeactivateOAuth2Session = `
 		UPDATE %s

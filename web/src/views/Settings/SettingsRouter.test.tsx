@@ -28,6 +28,7 @@ vi.mock("@constants/Routes", () => ({
     SecuritySubRoute: "/security",
     SettingsExternalIdentitySubRoute: "/external-identity",
     SettingsGroupManagementSubRoute: "/groups",
+    SettingsOIDCClientsSubRoute: "/oidc-clients",
     SettingsRoute: "/settings",
     SettingsTwoFactorAuthenticationSubRoute: "/two-factor-authentication",
     SettingsUserManagementSubRoute: "/users",
@@ -82,6 +83,10 @@ vi.mock("@hooks/UserInfo", () => ({
 
 vi.mock("@views/Settings/ExternalIdentity/ExternalIdentityView", () => ({
     default: () => <div data-testid="openid-connect-view" />,
+}));
+
+vi.mock("@views/Settings/OIDCClients/OIDCClientsView", () => ({
+    default: () => <div data-testid="oidc-clients-view" />,
 }));
 
 beforeEach(() => {

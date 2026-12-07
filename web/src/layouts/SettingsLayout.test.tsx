@@ -21,6 +21,7 @@ vi.mock("@constants/Routes", () => ({
     SecuritySubRoute: "/security",
     SettingsExternalIdentitySubRoute: "/external-identity",
     SettingsGroupManagementSubRoute: "/groups",
+    SettingsOIDCClientsSubRoute: "/oidc-clients",
     SettingsRoute: "/settings",
     SettingsTwoFactorAuthenticationSubRoute: "/two-factor-authentication",
     SettingsUserManagementSubRoute: "/users",

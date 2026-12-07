@@ -403,6 +403,12 @@ func newRouterMain(config *schema.Configuration, providers middlewares.Providers
 		r.DELETE("/api/user/identity/link/{linkID}", middlewareElevated1FA(handlers.UserExternalIdentityLinkDELETE))
 	}
 
+	// Self-service OpenID Connect client authorization management. The list is scoped to the authenticated user and
+	// the revocation is scoped to a single client so revoking one application never invalidates the sessions of the
+	// user's other OpenID Connect clients.
+	r.GET("/api/user/oidc/clients", middleware1FA(handlers.UserOIDCClientsGET))
+	r.DELETE("/api/user/oidc/clients/{clientID}", middleware1FA(handlers.UserOIDCClientDELETE))
+
 	if !config.DuoAPI.Disable {
 		middlewareRateLimitDuo := newPortalAPIBridgeBuilder(config, providers).
 			WithPostMiddlewares(middlewares.RequireCSRFToken, middlewares.NewRateLimiter(middlewares.WithRateLimitConfig(config.Server.Endpoints.RateLimits.SecondFactorDuo), middlewares.WithRateLimitCollector(providers.GarbageCollector)).Middleware(), middlewares.Require1FA).

@@ -380,6 +380,22 @@ type Provider interface {
 	// single transaction. The opaque identifiers themselves are retained.
 	RevokeOAuth2SessionsByUsername(ctx context.Context, username string) (err error)
 
+	// LoadOAuth2AuthorizedClientsByUsername returns the distinct OAuth 2.0 clients the given user has authorized,
+	// aggregated from the user's active sessions and valid consent pre-configurations across every opaque identifier
+	// of the user. Clients whose sessions and consent records have all been revoked or expired are not returned.
+	LoadOAuth2AuthorizedClientsByUsername(ctx context.Context, username string) (clients []model.OAuth2AuthorizedClient, err error)
+
+	// RevokeOAuth2SessionsByUsernameAndClientID deactivates and revokes every OAuth 2.0 session, revokes every OAuth
+	// 2.0 consent pre-configuration, and expires every OAuth 2.0 consent session of the given client for every opaque
+	// identifier of a specific user in a single transaction. Every statement is scoped to both the user and the
+	// client, so sessions and consent records of the user's other clients are untouched. The statements are conditional
+	// and the transaction is safe to repeat: submitting the same revocation more than once converges on the same
+	// revoked state without producing additional effects. The refresh token sessions and then the access token sessions
+	// are revoked first, so a refresh token rotation that is in flight is blocked by or invalidated by the revocation,
+	// and they are revoked again last, so tokens a rotation committed while the other statements ran are revoked as
+	// well.
+	RevokeOAuth2SessionsByUsernameAndClientID(ctx context.Context, username, clientID string) (err error)
+
 	// DeactivateOAuth2Session marks an OAuth2.0 session as inactive in the storage provider.
 	DeactivateOAuth2Session(ctx context.Context, sessionType OAuth2SessionType, signature string) (err error)
 

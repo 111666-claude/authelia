@@ -11,6 +11,7 @@ import {
     SecuritySubRoute,
     SettingsExternalIdentitySubRoute,
     SettingsGroupManagementSubRoute,
+    SettingsOIDCClientsSubRoute,
     SettingsRoute,
     SettingsTwoFactorAuthenticationSubRoute,
     SettingsUserManagementSubRoute,
@@ -24,6 +25,7 @@ import { AuthenticationLevel } from "@services/State";
 import { getExternalIdentityLogin } from "@utils/Configuration";
 import AdminElevationGate from "@views/Settings/Common/AdminElevationGate";
 import ExternalIdentityView from "@views/Settings/ExternalIdentity/ExternalIdentityView";
+import OIDCClientsView from "@views/Settings/OIDCClients/OIDCClientsView";
 import SecurityView from "@views/Settings/Security/SecurityView";
 import SettingsView from "@views/Settings/SettingsView";
 import TwoFactorAuthenticationView from "@views/Settings/TwoFactorAuthentication/TwoFactorAuthenticationView";
@@ -55,6 +57,7 @@ const SettingsRouter = function () {
                 {externalIdentityLogin ? (
                     <Route path={SettingsExternalIdentitySubRoute} element={<ExternalIdentityView />} />
                 ) : null}
+                <Route path={SettingsOIDCClientsSubRoute} element={<OIDCClientsView />} />
                 <Route
                     path={SettingsUserManagementSubRoute}
                     element={

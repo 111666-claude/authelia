@@ -147,6 +147,10 @@ var (
 	messageGroupAlreadyExists                    = middlewares.ErrorMessageGroupAlreadyExists
 	messageGroupNameRequired                     = middlewares.ErrorMessageGroupNameRequired
 	messageUnableToCreateGroup                   = middlewares.ErrorMessageGroupCreateFailed
+
+	messageUserOIDCClientsLoadFailed  = middlewares.ErrorMessageUserOIDCClientsLoadFailed
+	messageUserOIDCClientRevokeFailed = middlewares.ErrorMessageUserOIDCClientRevokeFailed
+	messageUserOIDCClientIDInvalid    = middlewares.ErrorMessageUserOIDCClientIDInvalid
 )
 
 const (

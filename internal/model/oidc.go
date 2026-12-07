@@ -250,6 +250,32 @@ type OAuth2ConsentPreConfig struct {
 	GrantedClaims   StringSlicePipeDelimited `db:"granted_claims"`
 }
 
+// OAuth2AuthorizedClient is the aggregation of the OAuth 2.0 / OpenID Connect records a specific user has for a
+// single client. It is the source of the user-facing list of clients they have authorized. A client is included
+// while it has at least one active, non-revoked session or a valid (non-revoked, non-expired) consent
+// pre-configuration; revoking the client for the user removes every record backing this aggregation.
+type OAuth2AuthorizedClient struct {
+	// ClientID is the OAuth 2.0 client identifier.
+	ClientID string
+
+	// CreatedAt is the earliest activity recorded for the client for the user.
+	CreatedAt time.Time
+
+	// LastUsedAt is the most recent activity recorded for the client for the user.
+	LastUsedAt time.Time
+
+	// Scopes is the union of the scopes granted across the user's records for the client, de-duplicated and sorted.
+	Scopes []string
+
+	// ConsentPreconfigured reports whether the user has a valid remembered consent (pre-configuration) for the
+	// client, meaning an authorization request can be granted without showing the consent screen.
+	ConsentPreconfigured bool
+
+	// HasActiveSession reports whether the user currently has an active, non-revoked token or flow session for
+	// the client.
+	HasActiveSession bool
+}
+
 // HasExactGrants returns true if the granted audience, resource and scopes of this consent
 // pre-configuration matches exactly with another audience, resource and set of scopes.
 func (s *OAuth2ConsentPreConfig) HasExactGrants(scopes, audience, resource []string) (has bool) {

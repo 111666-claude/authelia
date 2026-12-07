@@ -5,7 +5,7 @@
 import { ReactNode, SyntheticEvent, useCallback, useEffect, useState } from "react";
 
 import { cn } from "cn";
-import { LayoutDashboard, Link2, Menu, Shield, ShieldCheck, Users, UsersRound, X } from "lucide-react";
+import { AppWindow, LayoutDashboard, Link2, Menu, Shield, ShieldCheck, Users, UsersRound, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@components/UI/Button";
@@ -17,6 +17,7 @@ import {
     SecuritySubRoute,
     SettingsExternalIdentitySubRoute,
     SettingsGroupManagementSubRoute,
+    SettingsOIDCClientsSubRoute,
     SettingsRoute,
     SettingsTwoFactorAuthenticationSubRoute,
     SettingsUserManagementSubRoute,
@@ -153,6 +154,12 @@ const navItems: NavItem[] = [
         keyname: "external-identity",
         pathname: `${SettingsRoute}${SettingsExternalIdentitySubRoute}`,
         text: "Linked Accounts",
+    },
+    {
+        icon: <AppWindow className="size-5 text-primary" />,
+        keyname: "oidc-clients",
+        pathname: `${SettingsRoute}${SettingsOIDCClientsSubRoute}`,
+        text: "Authorized Applications",
     },
     {
         icon: <Users className="size-5 text-primary" />,

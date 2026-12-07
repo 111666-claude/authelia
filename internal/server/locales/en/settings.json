@@ -432,5 +432,21 @@
 	"{{size}} / page": "{{size}} / page",
 	"{{start}}-{{end}} of {{total}}": "{{start}}-{{end}} of {{total}}",
 	"{{used}} of {{total}} codes used": "{{used}} of {{total}} codes used",
-	"{{when, datetime}}": "{{when, datetime}}"
+	"{{when, datetime}}": "{{when, datetime}}",
+	"Authorized Applications": "Authorized Applications",
+	"Authorized OpenID Connect Clients": "Authorized OpenID Connect Clients",
+	"These applications are authorized to use your Authelia account. Revoking an application ends its tokens and removes its remembered consent without affecting your other applications.": "These applications are authorized to use your Authelia account. Revoking an application ends its tokens and removes its remembered consent without affecting your other applications.",
+	"No OpenID Connect clients are authorized": "No OpenID Connect clients are authorized",
+	"Remembered consent": "Remembered consent",
+	"Active session": "Active session",
+	"Scopes": "Scopes",
+	"Last used": "Last used",
+	"Revoke": "Revoke",
+	"Retry": "Retry",
+	"Revoke access for {{name}}": "Revoke access for {{name}}",
+	"{{name}} application": "{{name}} application",
+	"revoking": "revoking",
+	"revoked": "revoked",
+	"Revoke {{item}}": "Revoke {{item}}",
+	"Revoking access invalidates the access and refresh tokens and the remembered consent for the {{name}} application. Its active sessions end immediately, while other applications remain signed in. The application will need to request consent again the next time it is authorized.": "Revoking access invalidates the access and refresh tokens and the remembered consent for the {{name}} application. Its active sessions end immediately, while other applications remain signed in. The application will need to request consent again the next time it is authorized."
 }

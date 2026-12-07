@@ -73,6 +73,8 @@ tags:
     description: OpenID Connect 1.0 Endpoints
     externalDocs:
       url: https://www.authelia.com/integration/openid-connect/introduction/
+  - name: User OpenID Connect
+    description: Self-service management of the OpenID Connect 1.0 clients the authenticated user has authorized
   {{- end }}
 paths:
   /api/configuration:
@@ -1452,6 +1454,120 @@ paths:
                   - '403 Forbidden'
       security:
         - {}
+        - authelia_auth: []
+          csrf_token: []
+  /api/user/oidc/clients:
+    get:
+      operationId: getUserOIDCClients
+      summary: List Authorized OpenID Connect Clients
+      description: >
+        Returns the OpenID Connect 1.0 clients the authenticated user has authorized. The list is aggregated per
+        client from the user's active token and authorization flow sessions and their valid remembered consent
+        pre-configurations, across every opaque identifier of the user. Revoking a client removes every record
+        backing its entry, so the client no longer appears. Client display metadata is enriched from the server
+        configuration; a client which is no longer configured is still returned by its identifier so it can be
+        revoked.
+      tags:
+        - User OpenID Connect
+      responses:
+        "200":
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: [OK]
+                  data:
+                    type: object
+                    properties:
+                      clients:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            client_id:
+                              type: string
+                              description: The OAuth 2.0 client identifier.
+                            client_name:
+                              type: string
+                              description: The configured client display name, or the client identifier when the client is no longer configured.
+                            logo_uri:
+                              type: string
+                              format: uri
+                              description: The configured client logo URI, when available.
+                            created_at:
+                              type: string
+                              format: date-time
+                              description: The earliest activity recorded for the client for the user.
+                            last_used_at:
+                              type: string
+                              format: date-time
+                              description: The most recent activity recorded for the client for the user.
+                            scopes:
+                              type: array
+                              items:
+                                type: string
+                              description: The de-duplicated, sorted union of the granted scopes across the user's records for the client.
+                            consent_preconfigured:
+                              type: boolean
+                              description: Whether the user has a valid remembered consent pre-configuration for the client.
+                            has_active_session:
+                              type: boolean
+                              description: Whether the user currently has an active, non-revoked session for the client.
+        "403":
+          description: Forbidden when the user session cannot be loaded or the request is anonymous.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+  /api/user/oidc/clients/{clientID}:
+    delete:
+      operationId: deleteUserOIDCClient
+      summary: Revoke an Authorized OpenID Connect Client
+      description: >
+        Revokes the authorization of a single OpenID Connect 1.0 client for the authenticated user. The client's
+        access token sessions, refresh token sessions, authorization code, device code, OpenID Connect and PKCE
+        request sessions, consent sessions and remembered consent pre-configurations are all invalidated in one
+        transaction scoped to both the user and the client; the sessions and consent records of the user's other
+        clients are untouched. The conditional updates make the operation idempotent: repeating the same revocation
+        returns the same success and converges on the same revoked state. Re-authorizing the client afterwards
+        requires a fresh consent because the remembered consent record was revoked.
+      tags:
+        - User OpenID Connect
+      parameters:
+        - in: path
+          name: clientID
+          description: The OAuth 2.0 client identifier to revoke for the authenticated user.
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 255
+      responses:
+        "200":
+          description: Successful Operation. The revocation is idempotent and may be repeated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "400":
+          description: Bad Request when the client identifier path value is missing or invalid. The code is user_oidc_client_id_invalid.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          description: Forbidden when the user session cannot be loaded or the request is anonymous.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
         - authelia_auth: []
           csrf_token: []
   /api/admin/session/elevation:
@@ -4932,6 +5048,9 @@ components:
             - 'user_modify_failed'
             - 'user_no_email'
             - 'user_not_found'
+            - 'user_oidc_client_id_invalid'
+            - 'user_oidc_client_revoke_failed'
+            - 'user_oidc_clients_load_failed'
             - 'user_password_modify_unsupported'
             - 'user_password_reset_email_failed'
             - 'user_self_delete_forbidden'

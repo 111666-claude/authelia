@@ -203,72 +203,92 @@ func NewSQLProvider(config *schema.Configuration, name, driverName, dataSourceNa
 		sqlSelectOAuth2PARContext: fmt.Sprintf(queryFmtSelectOAuth2PARContext, tableOAuth2PARContext),
 		sqlRevokeOAuth2PARContext: fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2PARContext),
 
-		sqlInsertOAuth2ConsentPreConfiguration:            fmt.Sprintf(queryFmtInsertOAuth2ConsentPreConfiguration, tableOAuth2ConsentPreConfiguration),
-		sqlSelectOAuth2ConsentPreConfigurations:           fmt.Sprintf(queryFmtSelectOAuth2ConsentPreConfigurations, tableOAuth2ConsentPreConfiguration),
-		sqlRevokeOAuth2ConsentPreConfigurationsByUsername: fmt.Sprintf(queryFmtRevokeOAuth2ConsentPreConfigurationsByUsername, tableOAuth2ConsentPreConfiguration, tableUserOpaqueIdentifier),
+		sqlInsertOAuth2ConsentPreConfiguration:                       fmt.Sprintf(queryFmtInsertOAuth2ConsentPreConfiguration, tableOAuth2ConsentPreConfiguration),
+		sqlSelectOAuth2ConsentPreConfigurations:                      fmt.Sprintf(queryFmtSelectOAuth2ConsentPreConfigurations, tableOAuth2ConsentPreConfiguration),
+		sqlRevokeOAuth2ConsentPreConfigurationsByUsername:            fmt.Sprintf(queryFmtRevokeOAuth2ConsentPreConfigurationsByUsername, tableOAuth2ConsentPreConfiguration, tableUserOpaqueIdentifier),
+		sqlRevokeOAuth2ConsentPreConfigurationsByUsernameAndClientID: fmt.Sprintf(queryFmtRevokeOAuth2ConsentPreConfigurationsByUsernameAndClientID, tableOAuth2ConsentPreConfiguration, tableUserOpaqueIdentifier),
 
-		sqlInsertOAuth2ConsentSession:                      fmt.Sprintf(queryFmtInsertOAuth2ConsentSession, tableOAuth2ConsentSession),
-		sqlExpireOAuth2ConsentSessionsByUsername:           fmt.Sprintf(queryFmtExpireOAuth2ConsentSessionsByUsername, tableOAuth2ConsentSession, tableUserOpaqueIdentifier),
-		sqlUpdateOAuth2ConsentSessionResponseByID:          fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionResponseByID, tableOAuth2ConsentSession),
-		sqlUpdateOAuth2ConsentSessionResponseByChallengeID: fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionResponseByChallengeID, tableOAuth2ConsentSession),
-		sqlUpdateOAuth2ConsentSessionGranted:               fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionGranted, tableOAuth2ConsentSession),
-		sqlUpdateOAuth2ConsentSessionBinding:               fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionBinding, tableOAuth2ConsentSession),
-		sqlUpdateOAuth2ConsentSessionSubjectClear:          fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionSubjectClear, tableOAuth2ConsentSession),
-		sqlSelectOAuth2ConsentSessionByChallengeID:         fmt.Sprintf(queryFmtSelectOAuth2ConsentSessionByChallengeID, tableOAuth2ConsentSession),
+		sqlInsertOAuth2ConsentSession:                       fmt.Sprintf(queryFmtInsertOAuth2ConsentSession, tableOAuth2ConsentSession),
+		sqlExpireOAuth2ConsentSessionsByUsername:            fmt.Sprintf(queryFmtExpireOAuth2ConsentSessionsByUsername, tableOAuth2ConsentSession, tableUserOpaqueIdentifier),
+		sqlExpireOAuth2ConsentSessionsByUsernameAndClientID: fmt.Sprintf(queryFmtExpireOAuth2ConsentSessionsByUsernameAndClientID, tableOAuth2ConsentSession, tableUserOpaqueIdentifier),
+		sqlUpdateOAuth2ConsentSessionResponseByID:           fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionResponseByID, tableOAuth2ConsentSession),
+		sqlUpdateOAuth2ConsentSessionResponseByChallengeID:  fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionResponseByChallengeID, tableOAuth2ConsentSession),
+		sqlUpdateOAuth2ConsentSessionGranted:                fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionGranted, tableOAuth2ConsentSession),
+		sqlUpdateOAuth2ConsentSessionBinding:                fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionBinding, tableOAuth2ConsentSession),
+		sqlUpdateOAuth2ConsentSessionSubjectClear:           fmt.Sprintf(queryFmtUpdateOAuth2ConsentSessionSubjectClear, tableOAuth2ConsentSession),
+		sqlSelectOAuth2ConsentSessionByChallengeID:          fmt.Sprintf(queryFmtSelectOAuth2ConsentSessionByChallengeID, tableOAuth2ConsentSession),
 
 		sqlCountStaleOAuth2ConsentSessions:  fmt.Sprintf(queryFmtCountStaleOAuth2ConsentSessions, tableOAuth2ConsentSession, tableOAuth2AccessTokenSession, tableOAuth2RefreshTokenSession),
 		sqlDeleteStaleOAuth2ConsentSessions: fmt.Sprintf(queryFmtDeleteStaleOAuth2ConsentSessions, tableOAuth2ConsentSession, tableOAuth2AccessTokenSession, tableOAuth2RefreshTokenSession),
 
-		sqlInsertOAuth2AccessTokenSession:                fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2AccessTokenSession),
-		sqlSelectOAuth2AccessTokenSession:                fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2AccessTokenSession),
-		sqlRevokeOAuth2AccessTokenSession:                fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2AccessTokenSession),
-		sqlRevokeOAuth2AccessTokenSessionByRequestID:     fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2AccessTokenSession),
-		sqlDeactivateOAuth2AccessTokenSession:            fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2AccessTokenSession),
-		sqlDeactivateOAuth2AccessTokenSessionByRequestID: fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2AccessTokenSession),
-		sqlRevokeOAuth2AccessTokenSessionsByUsername:     fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2AccessTokenSession, tableUserOpaqueIdentifier),
+		sqlSelectOAuth2AuthorizedClients: fmt.Sprintf(
+			queryFmtSelectOAuth2AuthorizedClients,
+			tableOAuth2AccessTokenSession,
+			tableOAuth2AuthorizeCodeSession,
+			tableOAuth2DeviceCodeSession,
+			tableOAuth2OpenIDConnectSession,
+			tableOAuth2PKCERequestSession,
+			tableOAuth2RefreshTokenSession,
+			tableUserOpaqueIdentifier,
+			tableOAuth2ConsentPreConfiguration,
+		),
 
-		sqlInsertOAuth2AuthorizeCodeSession:                fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2AuthorizeCodeSession),
-		sqlSelectOAuth2AuthorizeCodeSession:                fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2AuthorizeCodeSession),
-		sqlRevokeOAuth2AuthorizeCodeSession:                fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2AuthorizeCodeSession),
-		sqlRevokeOAuth2AuthorizeCodeSessionByRequestID:     fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2AuthorizeCodeSession),
-		sqlDeactivateOAuth2AuthorizeCodeSession:            fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2AuthorizeCodeSession),
-		sqlDeactivateOAuth2AuthorizeCodeSessionByRequestID: fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2AuthorizeCodeSession),
-		sqlRevokeOAuth2AuthorizeCodeSessionsByUsername:     fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2AuthorizeCodeSession, tableUserOpaqueIdentifier),
+		sqlInsertOAuth2AccessTokenSession:                       fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2AccessTokenSession),
+		sqlSelectOAuth2AccessTokenSession:                       fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2AccessTokenSession),
+		sqlRevokeOAuth2AccessTokenSession:                       fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2AccessTokenSession),
+		sqlRevokeOAuth2AccessTokenSessionByRequestID:            fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2AccessTokenSession),
+		sqlDeactivateOAuth2AccessTokenSession:                   fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2AccessTokenSession),
+		sqlDeactivateOAuth2AccessTokenSessionByRequestID:        fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2AccessTokenSession),
+		sqlRevokeOAuth2AccessTokenSessionsByUsername:            fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2AccessTokenSession, tableUserOpaqueIdentifier),
+		sqlRevokeOAuth2AccessTokenSessionsByUsernameAndClientID: fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsernameAndClientID, tableOAuth2AccessTokenSession, tableUserOpaqueIdentifier),
 
-		sqlInsertOAuth2DeviceCodeSession:              fmt.Sprintf(queryFmtInsertOAuth2DeviceCodeSession, tableOAuth2DeviceCodeSession),
-		sqlSelectOAuth2DeviceCodeSession:              fmt.Sprintf(queryFmtSelectOAuth2DeviceCodeSession, tableOAuth2DeviceCodeSession),
-		sqlUpdateOAuth2DeviceCodeSession:              fmt.Sprintf(queryFmtUpdateOAuth2DeviceCodeSession, tableOAuth2DeviceCodeSession),
-		sqlUpdateOAuth2DeviceCodeSessionData:          fmt.Sprintf(queryFmtUpdateOAuth2DeviceCodeSessionData, tableOAuth2DeviceCodeSession),
-		sqlUpdateOAuth2DeviceCodeSessionPolling:       fmt.Sprintf(queryFmtUpdateOAuth2DeviceCodeSessionPolling, tableOAuth2DeviceCodeSession),
-		sqlDeactivateOAuth2DeviceCodeSession:          fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2DeviceCodeSession),
-		sqlSelectOAuth2DeviceCodeSessionByUserCode:    fmt.Sprintf(queryFmtSelectOAuth2DeviceCodeSessionByUserCode, tableOAuth2DeviceCodeSession),
-		sqlSelectOAuth2DeviceCodeSessionByChallengeID: fmt.Sprintf(queryFmtSelectOAuth2DeviceCodeSessionByChallengeID, tableOAuth2DeviceCodeSession),
-		sqlRevokeOAuth2DeviceCodeSessionsByUsername:   fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2DeviceCodeSession, tableUserOpaqueIdentifier),
+		sqlInsertOAuth2AuthorizeCodeSession:                       fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2AuthorizeCodeSession),
+		sqlSelectOAuth2AuthorizeCodeSession:                       fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2AuthorizeCodeSession),
+		sqlRevokeOAuth2AuthorizeCodeSession:                       fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2AuthorizeCodeSession),
+		sqlRevokeOAuth2AuthorizeCodeSessionByRequestID:            fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2AuthorizeCodeSession),
+		sqlDeactivateOAuth2AuthorizeCodeSession:                   fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2AuthorizeCodeSession),
+		sqlDeactivateOAuth2AuthorizeCodeSessionByRequestID:        fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2AuthorizeCodeSession),
+		sqlRevokeOAuth2AuthorizeCodeSessionsByUsername:            fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2AuthorizeCodeSession, tableUserOpaqueIdentifier),
+		sqlRevokeOAuth2AuthorizeCodeSessionsByUsernameAndClientID: fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsernameAndClientID, tableOAuth2AuthorizeCodeSession, tableUserOpaqueIdentifier),
 
-		sqlInsertOAuth2OpenIDConnectSession:                fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2OpenIDConnectSession),
-		sqlSelectOAuth2OpenIDConnectSession:                fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2OpenIDConnectSession),
-		sqlRevokeOAuth2OpenIDConnectSession:                fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2OpenIDConnectSession),
-		sqlRevokeOAuth2OpenIDConnectSessionByRequestID:     fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2OpenIDConnectSession),
-		sqlDeactivateOAuth2OpenIDConnectSession:            fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2OpenIDConnectSession),
-		sqlDeactivateOAuth2OpenIDConnectSessionByRequestID: fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2OpenIDConnectSession),
-		sqlRevokeOAuth2OpenIDConnectSessionsByUsername:     fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2OpenIDConnectSession, tableUserOpaqueIdentifier),
+		sqlInsertOAuth2DeviceCodeSession:                       fmt.Sprintf(queryFmtInsertOAuth2DeviceCodeSession, tableOAuth2DeviceCodeSession),
+		sqlSelectOAuth2DeviceCodeSession:                       fmt.Sprintf(queryFmtSelectOAuth2DeviceCodeSession, tableOAuth2DeviceCodeSession),
+		sqlUpdateOAuth2DeviceCodeSession:                       fmt.Sprintf(queryFmtUpdateOAuth2DeviceCodeSession, tableOAuth2DeviceCodeSession),
+		sqlUpdateOAuth2DeviceCodeSessionData:                   fmt.Sprintf(queryFmtUpdateOAuth2DeviceCodeSessionData, tableOAuth2DeviceCodeSession),
+		sqlUpdateOAuth2DeviceCodeSessionPolling:                fmt.Sprintf(queryFmtUpdateOAuth2DeviceCodeSessionPolling, tableOAuth2DeviceCodeSession),
+		sqlDeactivateOAuth2DeviceCodeSession:                   fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2DeviceCodeSession),
+		sqlSelectOAuth2DeviceCodeSessionByUserCode:             fmt.Sprintf(queryFmtSelectOAuth2DeviceCodeSessionByUserCode, tableOAuth2DeviceCodeSession),
+		sqlSelectOAuth2DeviceCodeSessionByChallengeID:          fmt.Sprintf(queryFmtSelectOAuth2DeviceCodeSessionByChallengeID, tableOAuth2DeviceCodeSession),
+		sqlRevokeOAuth2DeviceCodeSessionsByUsername:            fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2DeviceCodeSession, tableUserOpaqueIdentifier),
+		sqlRevokeOAuth2DeviceCodeSessionsByUsernameAndClientID: fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsernameAndClientID, tableOAuth2DeviceCodeSession, tableUserOpaqueIdentifier),
 
-		sqlInsertOAuth2PKCERequestSession:                fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2PKCERequestSession),
-		sqlSelectOAuth2PKCERequestSession:                fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2PKCERequestSession),
-		sqlRevokeOAuth2PKCERequestSession:                fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2PKCERequestSession),
-		sqlRevokeOAuth2PKCERequestSessionByRequestID:     fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2PKCERequestSession),
-		sqlDeactivateOAuth2PKCERequestSession:            fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2PKCERequestSession),
-		sqlDeactivateOAuth2PKCERequestSessionByRequestID: fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2PKCERequestSession),
-		sqlRevokeOAuth2PKCERequestSessionsByUsername:     fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2PKCERequestSession, tableUserOpaqueIdentifier),
+		sqlInsertOAuth2OpenIDConnectSession:                       fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2OpenIDConnectSession),
+		sqlSelectOAuth2OpenIDConnectSession:                       fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2OpenIDConnectSession),
+		sqlRevokeOAuth2OpenIDConnectSession:                       fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2OpenIDConnectSession),
+		sqlRevokeOAuth2OpenIDConnectSessionByRequestID:            fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2OpenIDConnectSession),
+		sqlDeactivateOAuth2OpenIDConnectSession:                   fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2OpenIDConnectSession),
+		sqlDeactivateOAuth2OpenIDConnectSessionByRequestID:        fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2OpenIDConnectSession),
+		sqlRevokeOAuth2OpenIDConnectSessionsByUsername:            fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2OpenIDConnectSession, tableUserOpaqueIdentifier),
+		sqlRevokeOAuth2OpenIDConnectSessionsByUsernameAndClientID: fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsernameAndClientID, tableOAuth2OpenIDConnectSession, tableUserOpaqueIdentifier),
 
-		sqlInsertOAuth2RefreshTokenSession:                fmt.Sprintf(queryFmtInsertOAuth2RefreshTokenSession, tableOAuth2RefreshTokenSession),
-		sqlSelectOAuth2RefreshTokenSessionAccessSignature: fmt.Sprintf(queryFmtSelectOAuth2RefreshTokenSessionAccessSignature, tableOAuth2RefreshTokenSession),
-		sqlSelectOAuth2RefreshTokenSession:                fmt.Sprintf(queryFmtSelectOAuth2SessionIncludingRevoked, tableOAuth2RefreshTokenSession),
-		sqlRevokeOAuth2RefreshTokenSession:                fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2RefreshTokenSession),
-		sqlRevokeOAuth2RefreshTokenSessionByRequestID:     fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2RefreshTokenSession),
-		sqlDeactivateOAuth2RefreshTokenSession:            fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2RefreshTokenSession),
-		sqlDeactivateOAuth2RefreshTokenSessionByRequestID: fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2RefreshTokenSession),
-		sqlRevokeOAuth2RefreshTokenSessionsByUsername:     fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2RefreshTokenSession, tableUserOpaqueIdentifier),
+		sqlInsertOAuth2PKCERequestSession:                       fmt.Sprintf(queryFmtInsertOAuth2Session, tableOAuth2PKCERequestSession),
+		sqlSelectOAuth2PKCERequestSession:                       fmt.Sprintf(queryFmtSelectOAuth2Session, tableOAuth2PKCERequestSession),
+		sqlRevokeOAuth2PKCERequestSession:                       fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2PKCERequestSession),
+		sqlRevokeOAuth2PKCERequestSessionByRequestID:            fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2PKCERequestSession),
+		sqlDeactivateOAuth2PKCERequestSession:                   fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2PKCERequestSession),
+		sqlDeactivateOAuth2PKCERequestSessionByRequestID:        fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2PKCERequestSession),
+		sqlRevokeOAuth2PKCERequestSessionsByUsername:            fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2PKCERequestSession, tableUserOpaqueIdentifier),
+		sqlRevokeOAuth2PKCERequestSessionsByUsernameAndClientID: fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsernameAndClientID, tableOAuth2PKCERequestSession, tableUserOpaqueIdentifier),
+
+		sqlInsertOAuth2RefreshTokenSession:                       fmt.Sprintf(queryFmtInsertOAuth2RefreshTokenSession, tableOAuth2RefreshTokenSession),
+		sqlSelectOAuth2RefreshTokenSessionAccessSignature:        fmt.Sprintf(queryFmtSelectOAuth2RefreshTokenSessionAccessSignature, tableOAuth2RefreshTokenSession),
+		sqlSelectOAuth2RefreshTokenSession:                       fmt.Sprintf(queryFmtSelectOAuth2SessionIncludingRevoked, tableOAuth2RefreshTokenSession),
+		sqlRevokeOAuth2RefreshTokenSession:                       fmt.Sprintf(queryFmtRevokeOAuth2Session, tableOAuth2RefreshTokenSession),
+		sqlRevokeOAuth2RefreshTokenSessionByRequestID:            fmt.Sprintf(queryFmtRevokeOAuth2SessionByRequestID, tableOAuth2RefreshTokenSession),
+		sqlDeactivateOAuth2RefreshTokenSession:                   fmt.Sprintf(queryFmtDeactivateOAuth2Session, tableOAuth2RefreshTokenSession),
+		sqlDeactivateOAuth2RefreshTokenSessionByRequestID:        fmt.Sprintf(queryFmtDeactivateOAuth2SessionByRequestID, tableOAuth2RefreshTokenSession),
+		sqlRevokeOAuth2RefreshTokenSessionsByUsername:            fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsername, tableOAuth2RefreshTokenSession, tableUserOpaqueIdentifier),
+		sqlRevokeOAuth2RefreshTokenSessionsByUsernameAndClientID: fmt.Sprintf(queryFmtRevokeOAuth2SessionsByUsernameAndClientID, tableOAuth2RefreshTokenSession, tableUserOpaqueIdentifier),
 
 		sqlInsertMigration:       fmt.Sprintf(queryFmtInsertMigration, tableMigrations),
 		sqlSelectMigrations:      fmt.Sprintf(queryFmtSelectMigrations, tableMigrations),
@@ -450,60 +470,69 @@ type SQLProvider struct {
 	sqlSelectEncryptionValue string
 
 	// Table: oauth2_consent_preconfiguration.
-	sqlInsertOAuth2ConsentPreConfiguration            string
-	sqlSelectOAuth2ConsentPreConfigurations           string
-	sqlRevokeOAuth2ConsentPreConfigurationsByUsername string
+	sqlInsertOAuth2ConsentPreConfiguration                       string
+	sqlSelectOAuth2ConsentPreConfigurations                      string
+	sqlRevokeOAuth2ConsentPreConfigurationsByUsername            string
+	sqlRevokeOAuth2ConsentPreConfigurationsByUsernameAndClientID string
 
 	// Table: oauth2_consent_session.
-	sqlInsertOAuth2ConsentSession                      string
-	sqlExpireOAuth2ConsentSessionsByUsername           string
-	sqlUpdateOAuth2ConsentSessionResponseByID          string
-	sqlUpdateOAuth2ConsentSessionResponseByChallengeID string
-	sqlUpdateOAuth2ConsentSessionGranted               string
-	sqlUpdateOAuth2ConsentSessionBinding               string
-	sqlUpdateOAuth2ConsentSessionSubjectClear          string
-	sqlSelectOAuth2ConsentSessionByChallengeID         string
+	sqlInsertOAuth2ConsentSession                       string
+	sqlExpireOAuth2ConsentSessionsByUsername            string
+	sqlExpireOAuth2ConsentSessionsByUsernameAndClientID string
+	sqlUpdateOAuth2ConsentSessionResponseByID           string
+	sqlUpdateOAuth2ConsentSessionResponseByChallengeID  string
+	sqlUpdateOAuth2ConsentSessionGranted                string
+	sqlUpdateOAuth2ConsentSessionBinding                string
+	sqlUpdateOAuth2ConsentSessionSubjectClear           string
+	sqlSelectOAuth2ConsentSessionByChallengeID          string
 
 	sqlCountStaleOAuth2ConsentSessions  string
 	sqlDeleteStaleOAuth2ConsentSessions string
 
+	// sqlSelectOAuth2AuthorizedClients aggregates the clients a user has authorized across every OAuth 2.0 table.
+	sqlSelectOAuth2AuthorizedClients string
+
 	// Table: oauth2_authorization_code_session.
-	sqlInsertOAuth2AuthorizeCodeSession                string
-	sqlSelectOAuth2AuthorizeCodeSession                string
-	sqlRevokeOAuth2AuthorizeCodeSession                string
-	sqlRevokeOAuth2AuthorizeCodeSessionByRequestID     string
-	sqlDeactivateOAuth2AuthorizeCodeSession            string
-	sqlDeactivateOAuth2AuthorizeCodeSessionByRequestID string
-	sqlRevokeOAuth2AuthorizeCodeSessionsByUsername     string
+	sqlInsertOAuth2AuthorizeCodeSession                       string
+	sqlSelectOAuth2AuthorizeCodeSession                       string
+	sqlRevokeOAuth2AuthorizeCodeSession                       string
+	sqlRevokeOAuth2AuthorizeCodeSessionByRequestID            string
+	sqlDeactivateOAuth2AuthorizeCodeSession                   string
+	sqlDeactivateOAuth2AuthorizeCodeSessionByRequestID        string
+	sqlRevokeOAuth2AuthorizeCodeSessionsByUsername            string
+	sqlRevokeOAuth2AuthorizeCodeSessionsByUsernameAndClientID string
 
 	// Table: oauth2_device_code_session.
-	sqlInsertOAuth2DeviceCodeSession              string
-	sqlSelectOAuth2DeviceCodeSession              string
-	sqlUpdateOAuth2DeviceCodeSession              string
-	sqlUpdateOAuth2DeviceCodeSessionData          string
-	sqlUpdateOAuth2DeviceCodeSessionPolling       string
-	sqlDeactivateOAuth2DeviceCodeSession          string
-	sqlSelectOAuth2DeviceCodeSessionByUserCode    string
-	sqlSelectOAuth2DeviceCodeSessionByChallengeID string
-	sqlRevokeOAuth2DeviceCodeSessionsByUsername   string
+	sqlInsertOAuth2DeviceCodeSession                       string
+	sqlSelectOAuth2DeviceCodeSession                       string
+	sqlUpdateOAuth2DeviceCodeSession                       string
+	sqlUpdateOAuth2DeviceCodeSessionData                   string
+	sqlUpdateOAuth2DeviceCodeSessionPolling                string
+	sqlDeactivateOAuth2DeviceCodeSession                   string
+	sqlSelectOAuth2DeviceCodeSessionByUserCode             string
+	sqlSelectOAuth2DeviceCodeSessionByChallengeID          string
+	sqlRevokeOAuth2DeviceCodeSessionsByUsername            string
+	sqlRevokeOAuth2DeviceCodeSessionsByUsernameAndClientID string
 
 	// Table: oauth2_access_token_session.
-	sqlInsertOAuth2AccessTokenSession                string
-	sqlSelectOAuth2AccessTokenSession                string
-	sqlRevokeOAuth2AccessTokenSession                string
-	sqlRevokeOAuth2AccessTokenSessionByRequestID     string
-	sqlDeactivateOAuth2AccessTokenSession            string
-	sqlDeactivateOAuth2AccessTokenSessionByRequestID string
-	sqlRevokeOAuth2AccessTokenSessionsByUsername     string
+	sqlInsertOAuth2AccessTokenSession                       string
+	sqlSelectOAuth2AccessTokenSession                       string
+	sqlRevokeOAuth2AccessTokenSession                       string
+	sqlRevokeOAuth2AccessTokenSessionByRequestID            string
+	sqlDeactivateOAuth2AccessTokenSession                   string
+	sqlDeactivateOAuth2AccessTokenSessionByRequestID        string
+	sqlRevokeOAuth2AccessTokenSessionsByUsername            string
+	sqlRevokeOAuth2AccessTokenSessionsByUsernameAndClientID string
 
 	// Table: oauth2_openid_connect_session.
-	sqlInsertOAuth2OpenIDConnectSession                string
-	sqlSelectOAuth2OpenIDConnectSession                string
-	sqlRevokeOAuth2OpenIDConnectSession                string
-	sqlRevokeOAuth2OpenIDConnectSessionByRequestID     string
-	sqlDeactivateOAuth2OpenIDConnectSession            string
-	sqlDeactivateOAuth2OpenIDConnectSessionByRequestID string
-	sqlRevokeOAuth2OpenIDConnectSessionsByUsername     string
+	sqlInsertOAuth2OpenIDConnectSession                       string
+	sqlSelectOAuth2OpenIDConnectSession                       string
+	sqlRevokeOAuth2OpenIDConnectSession                       string
+	sqlRevokeOAuth2OpenIDConnectSessionByRequestID            string
+	sqlDeactivateOAuth2OpenIDConnectSession                   string
+	sqlDeactivateOAuth2OpenIDConnectSessionByRequestID        string
+	sqlRevokeOAuth2OpenIDConnectSessionsByUsername            string
+	sqlRevokeOAuth2OpenIDConnectSessionsByUsernameAndClientID string
 
 	// Table: oauth2_par_context.
 	sqlInsertOAuth2PARContext string
@@ -512,23 +541,25 @@ type SQLProvider struct {
 	sqlRevokeOAuth2PARContext string
 
 	// Table: oauth2_pkce_request_session.
-	sqlInsertOAuth2PKCERequestSession                string
-	sqlSelectOAuth2PKCERequestSession                string
-	sqlRevokeOAuth2PKCERequestSession                string
-	sqlRevokeOAuth2PKCERequestSessionByRequestID     string
-	sqlDeactivateOAuth2PKCERequestSession            string
-	sqlDeactivateOAuth2PKCERequestSessionByRequestID string
-	sqlRevokeOAuth2PKCERequestSessionsByUsername     string
+	sqlInsertOAuth2PKCERequestSession                       string
+	sqlSelectOAuth2PKCERequestSession                       string
+	sqlRevokeOAuth2PKCERequestSession                       string
+	sqlRevokeOAuth2PKCERequestSessionByRequestID            string
+	sqlDeactivateOAuth2PKCERequestSession                   string
+	sqlDeactivateOAuth2PKCERequestSessionByRequestID        string
+	sqlRevokeOAuth2PKCERequestSessionsByUsername            string
+	sqlRevokeOAuth2PKCERequestSessionsByUsernameAndClientID string
 
 	// Table: oauth2_refresh_token_session.
-	sqlInsertOAuth2RefreshTokenSession                string
-	sqlSelectOAuth2RefreshTokenSessionAccessSignature string
-	sqlSelectOAuth2RefreshTokenSession                string
-	sqlRevokeOAuth2RefreshTokenSession                string
-	sqlRevokeOAuth2RefreshTokenSessionByRequestID     string
-	sqlDeactivateOAuth2RefreshTokenSession            string
-	sqlDeactivateOAuth2RefreshTokenSessionByRequestID string
-	sqlRevokeOAuth2RefreshTokenSessionsByUsername     string
+	sqlInsertOAuth2RefreshTokenSession                       string
+	sqlSelectOAuth2RefreshTokenSessionAccessSignature        string
+	sqlSelectOAuth2RefreshTokenSession                       string
+	sqlRevokeOAuth2RefreshTokenSession                       string
+	sqlRevokeOAuth2RefreshTokenSessionByRequestID            string
+	sqlDeactivateOAuth2RefreshTokenSession                   string
+	sqlDeactivateOAuth2RefreshTokenSessionByRequestID        string
+	sqlRevokeOAuth2RefreshTokenSessionsByUsername            string
+	sqlRevokeOAuth2RefreshTokenSessionsByUsernameAndClientID string
 
 	sqlInsertOAuth2BlacklistedJTI string
 	sqlInsertOAuth2RequestReplay  string

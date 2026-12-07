@@ -189,5 +189,8 @@
 	"Your browser does not support the WebAuthn protocol": "Your browser does not support the WebAuthn protocol",
 	"Your password must be changed before you can continue": "Your password must be changed before you can continue",
 	"Your supplied password does not meet the password policy requirements": "Your supplied password does not meet the password policy requirements",
-	"or": "or"
+	"or": "or",
+	"The OpenID Connect 1.0 client identifier is invalid": "The OpenID Connect 1.0 client identifier is invalid",
+	"Unable to revoke the OpenID Connect 1.0 client authorization": "Unable to revoke the OpenID Connect 1.0 client authorization",
+	"Unable to load the list of authorized OpenID Connect 1.0 clients": "Unable to load the list of authorized OpenID Connect 1.0 clients"
 }

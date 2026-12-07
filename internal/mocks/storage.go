@@ -747,6 +747,21 @@ func (mr *MockStorageMockRecorder) LoadIdentityVerification(ctx, jti any) *gomoc
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadIdentityVerification", reflect.TypeOf((*MockStorage)(nil).LoadIdentityVerification), ctx, jti)
 }
 
+// LoadOAuth2AuthorizedClientsByUsername mocks base method.
+func (m *MockStorage) LoadOAuth2AuthorizedClientsByUsername(ctx context.Context, username string) ([]model.OAuth2AuthorizedClient, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadOAuth2AuthorizedClientsByUsername", ctx, username)
+	ret0, _ := ret[0].([]model.OAuth2AuthorizedClient)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadOAuth2AuthorizedClientsByUsername indicates an expected call of LoadOAuth2AuthorizedClientsByUsername.
+func (mr *MockStorageMockRecorder) LoadOAuth2AuthorizedClientsByUsername(ctx, username any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadOAuth2AuthorizedClientsByUsername", reflect.TypeOf((*MockStorage)(nil).LoadOAuth2AuthorizedClientsByUsername), ctx, username)
+}
+
 // LoadOAuth2BlacklistedJTI mocks base method.
 func (m *MockStorage) LoadOAuth2BlacklistedJTI(ctx context.Context, clientID, signature string) (*model.OAuth2BlacklistedJTI, error) {
 	m.ctrl.T.Helper()
@@ -1381,6 +1396,20 @@ func (m *MockStorage) RevokeOAuth2SessionsByUsername(ctx context.Context, userna
 func (mr *MockStorageMockRecorder) RevokeOAuth2SessionsByUsername(ctx, username any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RevokeOAuth2SessionsByUsername", reflect.TypeOf((*MockStorage)(nil).RevokeOAuth2SessionsByUsername), ctx, username)
+}
+
+// RevokeOAuth2SessionsByUsernameAndClientID mocks base method.
+func (m *MockStorage) RevokeOAuth2SessionsByUsernameAndClientID(ctx context.Context, username, clientID string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "RevokeOAuth2SessionsByUsernameAndClientID", ctx, username, clientID)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// RevokeOAuth2SessionsByUsernameAndClientID indicates an expected call of RevokeOAuth2SessionsByUsernameAndClientID.
+func (mr *MockStorageMockRecorder) RevokeOAuth2SessionsByUsernameAndClientID(ctx, username, clientID any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RevokeOAuth2SessionsByUsernameAndClientID", reflect.TypeOf((*MockStorage)(nil).RevokeOAuth2SessionsByUsernameAndClientID), ctx, username, clientID)
 }
 
 // RevokeOneTimeCode mocks base method.

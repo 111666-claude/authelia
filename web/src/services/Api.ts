@@ -54,6 +54,7 @@ export const UserSessionElevationPath = basePath + "/api/user/session/elevation"
 export const UserExternalIdentityLinksPath = basePath + "/api/user/identity/links";
 export const UserExternalIdentityLinkPath = basePath + "/api/user/identity/link";
 export const UserExternalIdentityLinkPendingPath = basePath + "/api/user/identity/link/pending";
+export const UserOIDCClientsPath = basePath + "/api/user/oidc/clients";
 
 export const ConfigurationPath = basePath + "/api/configuration";
 export const PasswordPolicyConfigurationPath = basePath + "/api/configuration/password-policy";

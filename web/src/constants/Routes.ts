@@ -20,6 +20,7 @@ export const ErrorRoute: string = "/error";
 export const SettingsRoute: string = "/settings";
 export const SettingsTwoFactorAuthenticationSubRoute: string = "/two-factor-authentication";
 export const SettingsExternalIdentitySubRoute: string = "/external-identity";
+export const SettingsOIDCClientsSubRoute: string = "/oidc-clients";
 export const SettingsUserManagementSubRoute: string = "/users";
 export const SettingsGroupManagementSubRoute: string = "/groups";
 export const RevokeOneTimeCodeRoute: string = "/revoke/one-time-code";

@@ -51,6 +51,9 @@ export type ErrorCode =
     | "user_modify_failed"
     | "user_no_email"
     | "user_not_found"
+    | "user_oidc_client_id_invalid"
+    | "user_oidc_client_revoke_failed"
+    | "user_oidc_clients_load_failed"
     | "user_password_modify_unsupported"
     | "user_password_reset_email_failed"
     | "user_self_delete_forbidden"
@@ -111,6 +114,9 @@ export const ErrorCodeTranslationKeys: Record<ErrorCode, string> = {
     user_modify_failed: "Unable to modify the user",
     user_no_email: "The user has no email address, change their password directly instead",
     user_not_found: "User not found",
+    user_oidc_client_id_invalid: "The OpenID Connect 1.0 client identifier is invalid",
+    user_oidc_client_revoke_failed: "Unable to revoke the OpenID Connect 1.0 client authorization",
+    user_oidc_clients_load_failed: "Unable to load the list of authorized OpenID Connect 1.0 clients",
     user_password_modify_unsupported: "Password modification is not supported by this endpoint",
     user_password_reset_email_failed: "Unable to send the password reset email",
     user_self_delete_forbidden: "An administrator cannot delete their own account",

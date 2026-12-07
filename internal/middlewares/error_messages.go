@@ -67,6 +67,9 @@ var (
 	ErrorMessageExternalIdentityLinkNonePending = ErrorMessage{Code: "external_identity_link_none_pending", Message: "There is no external account awaiting a decision."}
 	ErrorMessageExternalIdentityLinkConflict    = ErrorMessage{Code: "external_identity_link_conflict", Message: "That external account is already linked."}
 	ErrorMessageExternalIdentityUnlinkFailed    = ErrorMessage{Code: "external_identity_unlink_failed", Message: "Unable to remove the external account link."}
+	ErrorMessageUserOIDCClientsLoadFailed       = ErrorMessage{Code: "user_oidc_clients_load_failed", Message: "Unable to load the list of authorized OpenID Connect 1.0 clients."}
+	ErrorMessageUserOIDCClientRevokeFailed      = ErrorMessage{Code: "user_oidc_client_revoke_failed", Message: "Unable to revoke the OpenID Connect 1.0 client authorization."}
+	ErrorMessageUserOIDCClientIDInvalid         = ErrorMessage{Code: "user_oidc_client_id_invalid", Message: "The OpenID Connect 1.0 client identifier is invalid."}
 )
 
 // ErrorMessages is every ErrorMessage returned by the API.
@@ -126,4 +129,7 @@ var ErrorMessages = []ErrorMessage{
 	ErrorMessageExternalIdentityLinkNonePending,
 	ErrorMessageExternalIdentityLinkConflict,
 	ErrorMessageExternalIdentityUnlinkFailed,
+	ErrorMessageUserOIDCClientsLoadFailed,
+	ErrorMessageUserOIDCClientRevokeFailed,
+	ErrorMessageUserOIDCClientIDInvalid,
 }
