@@ -67,6 +67,13 @@ func NewProviders(config *schema.Configuration, caCertPool *x509.CertPool) (prov
 	providers.TOTP = totp.NewTimeBasedProvider(config.TOTP)
 	providers.UserAttributeResolver = expression.NewUserAttributes(config)
 	providers.UserProvider = NewAuthenticationProvider(config, caCertPool)
+
+	// Layer the storage backed time-limited group membership overlay over the authentication backend. The overlay is
+	// additive and leaves the static file/LDAP groups and all backend management operations untouched.
+	if providers.UserProvider != nil && providers.StorageProvider != nil {
+		providers.UserProvider = authentication.NewTimedGroupMembershipProvider(providers.UserProvider, providers.StorageProvider)
+	}
+
 	providers.Duo = duo.New(config)
 
 	switch {

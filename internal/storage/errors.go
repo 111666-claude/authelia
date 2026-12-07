@@ -64,6 +64,16 @@ var (
 
 	// ErrMultipleRowsAffected is returned when a query which should affect a single row affects several.
 	ErrMultipleRowsAffected = errors.New("multiple rows affected")
+
+	// ErrGroupMembershipNotFound is returned when a user/group membership row does not exist.
+	ErrGroupMembershipNotFound = errors.New("user group membership not found")
+
+	// ErrGroupMembershipAlreadyExists is returned when a membership row for the same user and group already exists.
+	ErrGroupMembershipAlreadyExists = errors.New("user group membership already exists")
+
+	// ErrGroupMembershipVersionConflict is returned when a conditional renewal presents a version which no longer
+	// matches the persisted row, i.e. a concurrent update won the race.
+	ErrGroupMembershipVersionConflict = errors.New("user group membership version conflict")
 )
 
 // Error formats for the storage provider.

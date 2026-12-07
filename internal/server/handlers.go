@@ -474,6 +474,11 @@ func registerAdminRoutes(r *router.Router, config *schema.Configuration, provide
 	r.PATCH("/api/admin/users/{username}", middlewareAdminElevated(handlers.ChangeUserPATCH))
 	r.DELETE("/api/admin/users/{username}", middlewareAdminElevated(handlers.DeleteUserDELETE))
 
+	r.GET("/api/admin/users/{username}/group-memberships", middlewareAdminElevated(handlers.GroupMembershipsGET))
+	r.GET("/api/admin/users/{username}/group-memberships/{group}", middlewareAdminElevated(handlers.GroupMembershipGET))
+	r.PUT("/api/admin/users/{username}/group-memberships/{group}", middlewareAdminElevated(handlers.GroupMembershipPUT))
+	r.DELETE("/api/admin/users/{username}/group-memberships/{group}", middlewareAdminElevated(handlers.GroupMembershipDELETE))
+
 	if config.AuthenticationBackend.File == nil {
 		r.GET("/api/admin/groups", middlewareAdminElevated(handlers.GetGroupsGET))
 		r.POST("/api/admin/groups", middlewareAdminElevated(handlers.NewGroupPOST))

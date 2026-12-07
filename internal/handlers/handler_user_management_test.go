@@ -110,6 +110,7 @@ func TestDeleteUserDELETE(t *testing.T) {
 					mock.StorageMock.EXPECT().DeleteExternalIdentityLink(mock.Ctx, "john", 9).Return(nil),
 					mock.StorageMock.EXPECT().RevokeOAuth2SessionsByUsername(mock.Ctx, "john").Return(nil),
 					mock.StorageMock.EXPECT().DeleteUserPreferencesByUsername(mock.Ctx, "john").Return(nil),
+					mock.StorageMock.EXPECT().DeleteUserGroupMembershipsByUsername(mock.Ctx, "john").Return(nil),
 					mock.StorageMock.EXPECT().DeleteUserByUsername(mock.Ctx, "john").Return(nil),
 				)
 			},
@@ -140,6 +141,7 @@ func TestDeleteUserDELETE(t *testing.T) {
 					mock.StorageMock.EXPECT().LoadExternalIdentityLinksByUsername(mock.Ctx, "john").Return(nil, nil),
 					mock.StorageMock.EXPECT().RevokeOAuth2SessionsByUsername(mock.Ctx, "john").Return(errors.New("error revoking oauth2 consent sessions for user 'john': boom")),
 					mock.StorageMock.EXPECT().DeleteUserPreferencesByUsername(mock.Ctx, "john").Return(nil),
+					mock.StorageMock.EXPECT().DeleteUserGroupMembershipsByUsername(mock.Ctx, "john").Return(nil),
 					mock.StorageMock.EXPECT().DeleteUserByUsername(mock.Ctx, "john").Return(nil),
 				)
 			},
@@ -248,6 +250,7 @@ func TestDeleteUserDELETE(t *testing.T) {
 				mock.StorageMock.EXPECT().LoadExternalIdentityLinksByUsername(mock.Ctx, "john").Return(nil, nil)
 				mock.StorageMock.EXPECT().RevokeOAuth2SessionsByUsername(mock.Ctx, "john").Return(nil)
 				mock.StorageMock.EXPECT().DeleteUserPreferencesByUsername(mock.Ctx, "john").Return(nil)
+				mock.StorageMock.EXPECT().DeleteUserGroupMembershipsByUsername(mock.Ctx, "john").Return(nil)
 				mock.StorageMock.EXPECT().DeleteUserByUsername(mock.Ctx, "john").Return(errors.New("metadata"))
 			},
 			Assert: func(t *testing.T, mock *mocks.MockAutheliaCtx) {
@@ -2769,6 +2772,7 @@ func expectDeleteUserData(mock *mocks.MockAutheliaCtx) {
 	mock.StorageMock.EXPECT().LoadExternalIdentityLinksByUsername(mock.Ctx, "john").Return(nil, nil)
 	mock.StorageMock.EXPECT().RevokeOAuth2SessionsByUsername(mock.Ctx, "john").Return(nil)
 	mock.StorageMock.EXPECT().DeleteUserPreferencesByUsername(mock.Ctx, "john").Return(nil)
+	mock.StorageMock.EXPECT().DeleteUserGroupMembershipsByUsername(mock.Ctx, "john").Return(nil)
 	mock.StorageMock.EXPECT().DeleteUserByUsername(mock.Ctx, "john").Return(nil)
 }
 

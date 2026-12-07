@@ -54,6 +54,10 @@ func DeleteUserData(ctx context.Context, provider Provider, username string, ip 
 		errs = append(errs, fmt.Errorf("error deleting the preferences: %w", err))
 	}
 
+	if err = provider.DeleteUserGroupMembershipsByUsername(ctx, username); err != nil {
+		errs = append(errs, fmt.Errorf("error deleting the time-limited group memberships: %w", err))
+	}
+
 	if err = provider.DeleteUserByUsername(ctx, username); err != nil {
 		errs = append(errs, fmt.Errorf("error deleting the metadata: %w", err))
 	}

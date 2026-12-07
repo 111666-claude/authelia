@@ -241,6 +241,15 @@ func NewPostgreSQLProvider(config *schema.Configuration, caCertPool *x509.CertPo
 	provider.sqlSelectAllUserInfoAndMetadata = provider.db.Rebind(provider.sqlSelectAllUserInfoAndMetadata)
 	provider.sqlSelectUserInfoAndMetadataByUsername = provider.db.Rebind(provider.sqlSelectUserInfoAndMetadataByUsername)
 	provider.sqlDeleteUserMetadataByUsername = provider.db.Rebind(provider.sqlDeleteUserMetadataByUsername)
+
+	provider.sqlInsertUserGroupMembership = provider.db.Rebind(provider.sqlInsertUserGroupMembership)
+	provider.sqlSelectUserGroupMembership = provider.db.Rebind(provider.sqlSelectUserGroupMembership)
+	provider.sqlSelectUserGroupMembershipsByUsername = provider.db.Rebind(provider.sqlSelectUserGroupMembershipsByUsername)
+	provider.sqlSelectActiveUserGroupNamesByUsername = provider.db.Rebind(provider.sqlSelectActiveUserGroupNamesByUsername)
+	provider.sqlRenewUserGroupMembership = provider.db.Rebind(provider.sqlRenewUserGroupMembership)
+	provider.sqlDeleteUserGroupMembership = provider.db.Rebind(provider.sqlDeleteUserGroupMembership)
+	provider.sqlDeleteUserGroupMembershipsByUsername = provider.db.Rebind(provider.sqlDeleteUserGroupMembershipsByUsername)
+
 	provider.sqlDeleteUserPreferencesByUsername = provider.db.Rebind(provider.sqlDeleteUserPreferencesByUsername)
 	provider.sqlDeleteWebAuthnUsersByUsername = provider.db.Rebind(provider.sqlDeleteWebAuthnUsersByUsername)
 	provider.sqlRevokeOAuth2ConsentPreConfigurationsByUsername = provider.db.Rebind(provider.sqlRevokeOAuth2ConsentPreConfigurationsByUsername)

@@ -1059,6 +1059,10 @@ func testAdminRoutesUsers() []string {
 		"GET /api/admin/users/{username}",
 		"PATCH /api/admin/users/{username}",
 		"DELETE /api/admin/users/{username}",
+		"GET /api/admin/users/{username}/group-memberships",
+		"GET /api/admin/users/{username}/group-memberships/{group}",
+		"PUT /api/admin/users/{username}/group-memberships/{group}",
+		"DELETE /api/admin/users/{username}/group-memberships/{group}",
 		"POST /api/admin/users/{username}/password/change",
 		"POST /api/admin/users/{username}/password/reset",
 	}

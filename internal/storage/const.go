@@ -24,6 +24,7 @@ const (
 	tableTOTPHistory               = "totp_history"
 	tableUserOpaqueIdentifier      = "user_opaque_identifier"
 	tableUserMetadata              = "user_metadata"
+	tableUserGroupMemberships       = "user_group_memberships"
 	tableUserExternalIdentityLinks = "user_external_identity_links"
 	tableUserPreferences           = "user_preferences"
 	tableWebAuthnCredentials       = "webauthn_credentials" //nolint:gosec // This is a table name, not a credential.
@@ -101,7 +102,9 @@ const (
 )
 
 const (
-	dsnFmtSQLite = "%s?_txlock=immediate"
+	// dsnFmtSQLite sets an immediate transaction lock and a busy timeout so concurrent conditional updates to the same
+	// row wait for the writer instead of failing with SQLITE_BUSY.
+	dsnFmtSQLite = "%s?_txlock=immediate&_busy_timeout=10000"
 )
 
 const (

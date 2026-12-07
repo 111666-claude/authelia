@@ -2413,6 +2413,7 @@ func TestUsersDeleteRunE(t *testing.T) {
 		sp.EXPECT().LoadExternalIdentityLinksByUsername(gomock.Any(), username).Return(nil, storage.ErrNoExternalIdentityLink)
 		sp.EXPECT().RevokeOAuth2SessionsByUsername(gomock.Any(), username).Return(fail("oauth2"))
 		sp.EXPECT().DeleteUserPreferencesByUsername(gomock.Any(), username).Return(nil)
+		sp.EXPECT().DeleteUserGroupMembershipsByUsername(gomock.Any(), username).Return(fail("memberships"))
 		sp.EXPECT().DeleteUserByUsername(gomock.Any(), username).Return(nil)
 	}
 

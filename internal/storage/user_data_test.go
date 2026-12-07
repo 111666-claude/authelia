@@ -41,6 +41,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().DeleteExternalIdentityLink(ctx, "john", 7).Return(nil),
 					provider.EXPECT().RevokeOAuth2SessionsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserPreferencesByUsername(ctx, "john").Return(nil),
+					provider.EXPECT().DeleteUserGroupMembershipsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserByUsername(ctx, "john").Return(nil),
 				)
 			},
@@ -59,6 +60,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().LoadExternalIdentityLinksByUsername(ctx, "john").Return(nil, storage.ErrNoExternalIdentityLink),
 					provider.EXPECT().RevokeOAuth2SessionsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserPreferencesByUsername(ctx, "john").Return(nil),
+					provider.EXPECT().DeleteUserGroupMembershipsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserByUsername(ctx, "john").Return(nil),
 				)
 			},
@@ -79,6 +81,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().DeleteExternalIdentityLink(ctx, "john", 7).Return(errors.New("link seven")),
 					provider.EXPECT().RevokeOAuth2SessionsByUsername(ctx, "john").Return(errors.New("sessions")),
 					provider.EXPECT().DeleteUserPreferencesByUsername(ctx, "john").Return(errors.New("preferences")),
+					provider.EXPECT().DeleteUserGroupMembershipsByUsername(ctx, "john").Return(errors.New("memberships")),
 					provider.EXPECT().DeleteUserByUsername(ctx, "john").Return(errors.New("metadata")),
 				)
 			},
@@ -92,6 +95,7 @@ func TestDeleteUserData(t *testing.T) {
 				"error deleting the external identity link with id '7': link seven\n" +
 				"error revoking the OAuth 2.0 sessions: sessions\n" +
 				"error deleting the preferences: preferences\n" +
+				"error deleting the time-limited group memberships: memberships\n" +
 				"error deleting the metadata: metadata",
 		},
 		{
@@ -107,6 +111,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().LoadExternalIdentityLinksByUsername(ctx, "john").Return(nil, errors.New("links")),
 					provider.EXPECT().RevokeOAuth2SessionsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserPreferencesByUsername(ctx, "john").Return(nil),
+					provider.EXPECT().DeleteUserGroupMembershipsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserByUsername(ctx, "john").Return(nil),
 				)
 			},

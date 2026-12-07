@@ -101,6 +101,14 @@ func NewSQLProvider(config *schema.Configuration, name, driverName, dataSourceNa
 		sqlDeleteUserMetadataByUsername:                fmt.Sprintf(queryFmtDeleteUserMetadataByUsername, tableUserMetadata),
 		sqlUpsertUserMetadataPasswordChangedByUsername: fmt.Sprintf(queryFmtUpsertUserMetadataPasswordChangedByUsername, tableUserMetadata),
 
+		sqlInsertUserGroupMembership:            fmt.Sprintf(queryFmtInsertUserGroupMembership, tableUserGroupMemberships),
+		sqlSelectUserGroupMembership:            fmt.Sprintf(queryFmtSelectUserGroupMembership, tableUserGroupMemberships),
+		sqlSelectUserGroupMembershipsByUsername:  fmt.Sprintf(queryFmtSelectUserGroupMembershipsByUsername, tableUserGroupMemberships),
+		sqlSelectActiveUserGroupNamesByUsername: fmt.Sprintf(queryFmtSelectActiveUserGroupNamesByUsername, tableUserGroupMemberships),
+		sqlRenewUserGroupMembership:              fmt.Sprintf(queryFmtRenewUserGroupMembership, tableUserGroupMemberships),
+		sqlDeleteUserGroupMembership:            fmt.Sprintf(queryFmtDeleteUserGroupMembership, tableUserGroupMemberships),
+		sqlDeleteUserGroupMembershipsByUsername: fmt.Sprintf(queryFmtDeleteUserGroupMembershipsByUsername, tableUserGroupMemberships),
+
 		sqlUpsertSession:                     fmt.Sprintf(queryFmtUpsertSession, tableSession),
 		sqlSelectSession:                     fmt.Sprintf(queryFmtSelectSession, tableSession),
 		sqlSelectSessionByPublicID:           fmt.Sprintf(queryFmtSelectSessionByPublicID, tableSession),
@@ -336,6 +344,15 @@ type SQLProvider struct {
 	sqlDeleteUserMetadataByUsername                string
 	sqlUpsertUserMetadataPasswordChangedByUsername string
 	sqlUpsertUserMetadataSignInByUsername          string
+
+	// Table: user_group_memberships.
+	sqlInsertUserGroupMembership                string
+	sqlSelectUserGroupMembership                string
+	sqlSelectUserGroupMembershipsByUsername     string
+	sqlSelectActiveUserGroupNamesByUsername     string
+	sqlRenewUserGroupMembership                 string
+	sqlDeleteUserGroupMembership                string
+	sqlDeleteUserGroupMembershipsByUsername     string
 
 	// Table: session.
 	sqlUpsertSession                     string

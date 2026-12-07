@@ -62,6 +62,13 @@ var (
 	ErrorMessageGroupProtected                  = ErrorMessage{Code: "group_protected", Message: "The administrator group cannot be deleted."}
 	ErrorMessageGroupInUse                      = ErrorMessage{Code: "group_in_use", Message: "The group is referenced by an access control rule or an OpenID Connect 1.0 authorization policy and cannot be deleted."}
 	ErrorMessageGroupCreateFailed               = ErrorMessage{Code: "group_create_failed", Message: "Unable to create the group."}
+	ErrorMessageGroupMembershipNotFound         = ErrorMessage{Code: "group_membership_not_found", Message: "Group membership not found."}
+	ErrorMessageGroupMembershipAlreadyExists    = ErrorMessage{Code: "group_membership_already_exists", Message: "A membership for this user and group already exists. Renew it with its current version instead."}
+	ErrorMessageGroupMembershipVersionRequired  = ErrorMessage{Code: "group_membership_version_required", Message: "Renewal requires the current membership version."}
+	ErrorMessageGroupMembershipVersionConflict  = ErrorMessage{Code: "group_membership_version_conflict", Message: "The membership was modified by another request; reload its current version and retry."}
+	ErrorMessageGroupMembershipExpiryInvalid    = ErrorMessage{Code: "group_membership_expiry_invalid", Message: "The expiry time must be a valid RFC 3339 timestamp in the future."}
+	ErrorMessageGroupMembershipUpdateFailed     = ErrorMessage{Code: "group_membership_update_failed", Message: "Unable to update the group membership."}
+	ErrorMessageGroupMembershipDeleteFailed     = ErrorMessage{Code: "group_membership_delete_failed", Message: "Unable to delete the group membership."}
 	ErrorMessageExternalIdentityLoginFailed     = ErrorMessage{Code: "external_identity_login_failed", Message: "Could not start the external login."}
 	ErrorMessageExternalIdentityLinkFailed      = ErrorMessage{Code: "external_identity_link_failed", Message: "Unable to link the external account."}
 	ErrorMessageExternalIdentityLinkNonePending = ErrorMessage{Code: "external_identity_link_none_pending", Message: "There is no external account awaiting a decision."}
@@ -121,6 +128,13 @@ var ErrorMessages = []ErrorMessage{
 	ErrorMessageGroupProtected,
 	ErrorMessageGroupInUse,
 	ErrorMessageGroupCreateFailed,
+	ErrorMessageGroupMembershipNotFound,
+	ErrorMessageGroupMembershipAlreadyExists,
+	ErrorMessageGroupMembershipVersionRequired,
+	ErrorMessageGroupMembershipVersionConflict,
+	ErrorMessageGroupMembershipExpiryInvalid,
+	ErrorMessageGroupMembershipUpdateFailed,
+	ErrorMessageGroupMembershipDeleteFailed,
 	ErrorMessageExternalIdentityLoginFailed,
 	ErrorMessageExternalIdentityLinkFailed,
 	ErrorMessageExternalIdentityLinkNonePending,

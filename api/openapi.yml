@@ -1831,6 +1831,239 @@ paths:
       security:
         - authelia_auth: []
           csrf_token: []
+  /api/admin/users/{username}/group-memberships:
+    parameters:
+      - $ref: '#/components/parameters/admin.username'
+    get:
+      operationId: listAdminUserGroupMemberships
+      summary: List User Group Memberships
+      description: >
+        Lists the administrator managed group memberships of the named user, including expired rows so they can be
+        inspected and renewed. Every row carries the optimistic concurrency version a renewal must present. These
+        memberships are a storage backed additive overlay over the groups supplied by the authentication backend
+        (the static file database groups or LDAP groups); expiring or revoking an overlay membership never removes a
+        same named group the user holds through the backend rules. It requires an elevated administrator session and
+        user management to be enabled.
+      tags:
+        - Administration
+      responses:
+        "200":
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: OK
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/handlers.GroupMembership.Response'
+        "400":
+          $ref: '#/components/responses/admin.BadUsername'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "404":
+          $ref: '#/components/responses/admin.UserNotFound'
+        "500":
+          description: Internal Server Error. The code is operation_failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+  /api/admin/users/{username}/group-memberships/{group}:
+    parameters:
+      - $ref: '#/components/parameters/admin.username'
+      - in: path
+        name: group
+        description: The percent encoded name of the group the membership is for.
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getAdminUserGroupMembership
+      summary: Get User Group Membership
+      description: Returns a single administrator managed membership row for the user and group.
+      tags:
+        - Administration
+      responses:
+        "200":
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: OK
+                  data:
+                    $ref: '#/components/schemas/handlers.GroupMembership.Response'
+        "400":
+          description: Bad Request. The code is group_name_invalid or group_name_required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "404":
+          description: Not Found. The code is group_membership_not_found or user_not_found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "500":
+          description: Internal Server Error. The code is operation_failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+    put:
+      operationId: putAdminUserGroupMembership
+      summary: Grant or Renew a User Group Membership
+      description: >
+        Grants a membership for the specified user and group, or renews an existing one. A grant (no existing row) is
+        created with version 1 and an optional expires_at (RFC 3339 timestamp; null or omitted means permanent within
+        the overlay). A renewal of an existing membership MUST carry the observed version in the body version field or
+        the If-Match header (as an integer ETag); the conditional update only applies when the persisted version still
+        matches, so two concurrent renewals with the same version yield exactly one success and a 409
+        group_membership_version_conflict for the loser. On success the version is incremented and the updated row is
+        returned with an ETag header of the new version. After expiry the membership is excluded from new
+        authentication group sets and newly issued OIDC groups claims until renewed. It requires an elevated
+        administrator session and user management to be enabled.
+      tags:
+        - Administration
+      parameters:
+        - in: header
+          name: If-Match
+          required: false
+          description: The current membership version as an integer ETag, an alternative to the body version field.
+          schema:
+            type: string
+            examples:
+              - '"2"'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/handlers.GroupMembership.Update'
+      responses:
+        "200":
+          description: Membership renewed. The response data carries the new version and an ETag header.
+          headers:
+            ETag:
+              schema:
+                type: string
+                example: '"3"'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: OK
+                  data:
+                    $ref: '#/components/schemas/handlers.GroupMembership.Response'
+        "201":
+          description: Membership granted with version 1.
+          headers:
+            ETag:
+              schema:
+                type: string
+                example: '"1"'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: OK
+                  data:
+                    $ref: '#/components/schemas/handlers.GroupMembership.Response'
+        "400":
+          description: >
+            Bad Request. The code is invalid_request, group_name_invalid, group_membership_expiry_invalid
+            (expires_at must be a future RFC 3339 timestamp), user_update_mask_invalid (a malformed version
+            condition), or group_membership_version_required (renewal of an existing row without a version).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "404":
+          description: Not Found. The code is group_membership_not_found or user_not_found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "409":
+          description: >
+            Conflict. The code is group_membership_version_conflict when the presented version no longer matches the
+            persisted row (a concurrent renewal won), or group_membership_already_exists when a grant races an
+            existing row.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "500":
+          description: Internal Server Error. The code is group_membership_update_failed or operation_failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
+    delete:
+      operationId: deleteAdminUserGroupMembership
+      summary: Revoke a User Group Membership
+      description: >
+        Removes the overlay membership row for the specified user and group. It never modifies the authentication
+        backend groups, so a same named static or permanent backend membership keeps working under the original rules.
+        It requires an elevated administrator session and user management to be enabled.
+      tags:
+        - Administration
+      responses:
+        "200":
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "400":
+          description: Bad Request. The code is group_name_invalid or group_name_required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "404":
+          description: Not Found. The code is group_membership_not_found or user_not_found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "500":
+          description: Internal Server Error. The code is group_membership_delete_failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
   /api/admin/users/{username}/password/change:
     parameters:
       - $ref: '#/components/parameters/admin.username'
@@ -4902,6 +5135,13 @@ components:
             - 'group_name_required'
             - 'group_not_found'
             - 'group_protected'
+            - 'group_membership_already_exists'
+            - 'group_membership_delete_failed'
+            - 'group_membership_expiry_invalid'
+            - 'group_membership_not_found'
+            - 'group_membership_update_failed'
+            - 'group_membership_version_conflict'
+            - 'group_membership_version_required'
             - 'identity_token_expired'
             - 'identity_token_invalid_signature'
             - 'identity_token_not_yet_valid'
@@ -5303,6 +5543,70 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/handlers.AdminUserDetails'
+    handlers.GroupMembership.Response:
+      type: object
+      required:
+        - username
+        - group
+        - version
+        - active
+        - created_at
+        - updated_at
+      properties:
+        username:
+          type: string
+          description: The canonical username the membership is granted to.
+          examples:
+            - auditor
+        group:
+          type: string
+          description: The group name the membership grants.
+          examples:
+            - review
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: The instant after which the membership is no longer effective. Null denotes a permanent overlay membership.
+          examples:
+            - '2026-12-15T10:00:00Z'
+        version:
+          type: integer
+          description: The optimistic concurrency token. A renewal must present the version it observed.
+          examples:
+            - 2
+        active:
+          type: boolean
+          description: Whether the membership is effective at the time of the response (permanent or unexpired).
+          examples:
+            - true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    handlers.GroupMembership.Update:
+      type: object
+      properties:
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: >
+            An RFC 3339 timestamp in the future when the membership expires, or null/absent for a permanent
+            membership. On a renewal omitting this field the current expiry is retained by the CLI; the HTTP endpoint
+            treats an omitted or null value as a permanent expiry.
+          examples:
+            - '2026-12-15T10:00:00Z'
+        version:
+          type: integer
+          minimum: 1
+          description: >
+            The current membership version for a renewal. Required when the membership already exists; omitted for
+            a grant of a new membership. The If-Match header is an alternative carrier.
+          examples:
+            - 1
     handlers.AdminUserPasswordChange.Request:
       type: object
       required:

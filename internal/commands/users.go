@@ -36,6 +36,7 @@ func newUsersCmd(ctx *CmdCtx) (cmd *cobra.Command) {
 		newUsersAddCmd(ctx),
 		newUsersDeleteCmd(ctx),
 		newUsersGroupsCmd(ctx),
+		newUsersMembershipsCmd(ctx),
 		newUsersSchemaCmd(ctx),
 	)
 

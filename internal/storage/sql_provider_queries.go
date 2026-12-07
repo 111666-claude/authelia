@@ -716,6 +716,43 @@ const (
 		DO UPDATE SET last_password_change = $2;`
 )
 
+//nolint:gosec // The following queries are not hard coded credentials.
+const (
+	queryFmtInsertUserGroupMembership = `
+	INSERT INTO %s (username, group_name, expires_at, version, created_at, updated_at)
+	VALUES (?, ?, ?, 1, ?, ?);`
+
+	queryFmtSelectUserGroupMembership = `
+	SELECT id, username, group_name, expires_at, version, created_at, updated_at
+	FROM %s
+	WHERE username = ? AND group_name = ?;`
+
+	queryFmtSelectUserGroupMembershipsByUsername = `
+	SELECT id, username, group_name, expires_at, version, created_at, updated_at
+	FROM %s
+	WHERE username = ?
+	ORDER BY group_name;`
+
+	queryFmtSelectActiveUserGroupNamesByUsername = `
+	SELECT group_name
+	FROM %s
+	WHERE username = ? AND (expires_at IS NULL OR expires_at > ?)
+	ORDER BY group_name;`
+
+	queryFmtRenewUserGroupMembership = `
+	UPDATE %s
+	SET expires_at = ?, version = version + 1, updated_at = ?
+	WHERE username = ? AND group_name = ? AND version = ?;`
+
+	queryFmtDeleteUserGroupMembership = `
+	DELETE FROM %s
+	WHERE username = ? AND group_name = ?;`
+
+	queryFmtDeleteUserGroupMembershipsByUsername = `
+	DELETE FROM %s
+	WHERE username = ?;`
+)
+
 const (
 	queryFmtSelectEncryptionValue = `
 		SELECT (value)

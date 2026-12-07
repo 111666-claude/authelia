@@ -2234,3 +2234,106 @@ func (mr *MockStorageMockRecorder) UpdateWebAuthnCredentialSignIn(ctx, credentia
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateWebAuthnCredentialSignIn", reflect.TypeOf((*MockStorage)(nil).UpdateWebAuthnCredentialSignIn), ctx, credential)
 }
+
+// CreateUserGroupMembership mocks base method.
+func (m *MockStorage) CreateUserGroupMembership(ctx context.Context, membership model.UserGroupMembership) (model.UserGroupMembership, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "CreateUserGroupMembership", ctx, membership)
+	ret0, _ := ret[0].(model.UserGroupMembership)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreateUserGroupMembership indicates an expected call of CreateUserGroupMembership.
+func (mr *MockStorageMockRecorder) CreateUserGroupMembership(ctx, membership any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateUserGroupMembership", reflect.TypeOf((*MockStorage)(nil).CreateUserGroupMembership), ctx, membership)
+}
+
+// LoadUserGroupMembership mocks base method.
+func (m *MockStorage) LoadUserGroupMembership(ctx context.Context, username, group string) (*model.UserGroupMembership, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadUserGroupMembership", ctx, username, group)
+	ret0, _ := ret[0].(*model.UserGroupMembership)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadUserGroupMembership indicates an expected call of LoadUserGroupMembership.
+func (mr *MockStorageMockRecorder) LoadUserGroupMembership(ctx, username, group any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadUserGroupMembership", reflect.TypeOf((*MockStorage)(nil).LoadUserGroupMembership), ctx, username, group)
+}
+
+// LoadUserGroupMembershipsByUsername mocks base method.
+func (m *MockStorage) LoadUserGroupMembershipsByUsername(ctx context.Context, username string) ([]model.UserGroupMembership, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadUserGroupMembershipsByUsername", ctx, username)
+	ret0, _ := ret[0].([]model.UserGroupMembership)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadUserGroupMembershipsByUsername indicates an expected call of LoadUserGroupMembershipsByUsername.
+func (mr *MockStorageMockRecorder) LoadUserGroupMembershipsByUsername(ctx, username any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadUserGroupMembershipsByUsername", reflect.TypeOf((*MockStorage)(nil).LoadUserGroupMembershipsByUsername), ctx, username)
+}
+
+// LoadActiveGroupNamesByUsername mocks base method.
+func (m *MockStorage) LoadActiveGroupNamesByUsername(ctx context.Context, username string, now time.Time) ([]string, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadActiveGroupNamesByUsername", ctx, username, now)
+	ret0, _ := ret[0].([]string)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadActiveGroupNamesByUsername indicates an expected call of LoadActiveGroupNamesByUsername.
+func (mr *MockStorageMockRecorder) LoadActiveGroupNamesByUsername(ctx, username, now any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadActiveGroupNamesByUsername", reflect.TypeOf((*MockStorage)(nil).LoadActiveGroupNamesByUsername), ctx, username, now)
+}
+
+// RenewUserGroupMembership mocks base method.
+func (m *MockStorage) RenewUserGroupMembership(ctx context.Context, username, group string, expectedVersion int, expiresAt *time.Time, now time.Time) (model.UserGroupMembership, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "RenewUserGroupMembership", ctx, username, group, expectedVersion, expiresAt, now)
+	ret0, _ := ret[0].(model.UserGroupMembership)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// RenewUserGroupMembership indicates an expected call of RenewUserGroupMembership.
+func (mr *MockStorageMockRecorder) RenewUserGroupMembership(ctx, username, group, expectedVersion, expiresAt, now any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RenewUserGroupMembership", reflect.TypeOf((*MockStorage)(nil).RenewUserGroupMembership), ctx, username, group, expectedVersion, expiresAt, now)
+}
+
+// DeleteUserGroupMembership mocks base method.
+func (m *MockStorage) DeleteUserGroupMembership(ctx context.Context, username, group string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteUserGroupMembership", ctx, username, group)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeleteUserGroupMembership indicates an expected call of DeleteUserGroupMembership.
+func (mr *MockStorageMockRecorder) DeleteUserGroupMembership(ctx, username, group any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserGroupMembership", reflect.TypeOf((*MockStorage)(nil).DeleteUserGroupMembership), ctx, username, group)
+}
+
+// DeleteUserGroupMembershipsByUsername mocks base method.
+func (m *MockStorage) DeleteUserGroupMembershipsByUsername(ctx context.Context, username string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteUserGroupMembershipsByUsername", ctx, username)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeleteUserGroupMembershipsByUsername indicates an expected call of DeleteUserGroupMembershipsByUsername.
+func (mr *MockStorageMockRecorder) DeleteUserGroupMembershipsByUsername(ctx, username any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserGroupMembershipsByUsername", reflect.TypeOf((*MockStorage)(nil).DeleteUserGroupMembershipsByUsername), ctx, username)
+}

@@ -147,6 +147,13 @@ var (
 	messageGroupAlreadyExists                    = middlewares.ErrorMessageGroupAlreadyExists
 	messageGroupNameRequired                     = middlewares.ErrorMessageGroupNameRequired
 	messageUnableToCreateGroup                   = middlewares.ErrorMessageGroupCreateFailed
+	messageGroupMembershipNotFound               = middlewares.ErrorMessageGroupMembershipNotFound
+	messageGroupMembershipAlreadyExists          = middlewares.ErrorMessageGroupMembershipAlreadyExists
+	messageGroupMembershipVersionRequired        = middlewares.ErrorMessageGroupMembershipVersionRequired
+	messageGroupMembershipVersionConflict        = middlewares.ErrorMessageGroupMembershipVersionConflict
+	messageGroupMembershipExpiryInvalid          = middlewares.ErrorMessageGroupMembershipExpiryInvalid
+	messageUnableToUpdateGroupMembership         = middlewares.ErrorMessageGroupMembershipUpdateFailed
+	messageUnableToDeleteGroupMembership         = middlewares.ErrorMessageGroupMembershipDeleteFailed
 )
 
 const (

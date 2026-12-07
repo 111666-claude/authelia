@@ -209,6 +209,71 @@ The command asks for confirmation before deleting the group unless the --force f
 	cmdAutheliaUsersGroupsDeleteExample = `authelia users groups delete <group>
 authelia users groups delete <group> --force`
 
+	cmdAutheliaUsersMembershipsShort = "Manage time-limited user group memberships"
+
+	cmdAutheliaUsersMembershipsLong = `Manage the optional expiry of administrator granted user group memberships.
+
+These memberships are stored separately from the groups defined by the authentication backend (the file user
+database or LDAP). They are an additive overlay: expiring or revoking a membership never removes a same named
+group the user holds through the static backend rules, and the old static groups keep working exactly as before.
+
+A grant creates the membership with version 1. A renewal is conditional and must provide the current version via
+--version; two concurrent renewals with the same version result in exactly one success and a version conflict for
+the other. The --expires-at flag accepts an RFC 3339 timestamp or a Go duration such as 168h (one week); when
+omitted the membership is permanent.
+`
+
+	cmdAutheliaUsersMembershipsExample = `authelia users memberships list <username>
+authelia users memberships grant <username> <group> --expires-at 168h
+authelia users memberships renew <username> <group> --version 2 --expires-at 168h
+authelia users memberships revoke <username> <group>`
+
+	cmdAutheliaUsersMembershipsListShort = "List the group memberships of a user"
+
+	cmdAutheliaUsersMembershipsListLong = `List every administrator managed group membership of the given user, including
+expired rows, with their expiry, optimistic concurrency version and active state.
+
+The output format is either table or json, any other value is rejected.
+`
+
+	cmdAutheliaUsersMembershipsListExample = `authelia users memberships list auditor
+authelia users memberships list auditor --format json`
+
+	cmdAutheliaUsersMembershipsGrantShort = "Grant a user a group membership with an optional expiry"
+
+	cmdAutheliaUsersMembershipsGrantLong = `Grant the specified user the specified group through the administrator managed
+membership overlay. The membership starts at version 1. Use --expires-at with an RFC 3339 timestamp or a duration
+(e.g. 168h for one week) to make it time-limited; omit it for a permanent overlay membership.
+
+Granting a membership for a user and group which already exists is rejected; renew it with its current version
+instead.
+`
+
+	cmdAutheliaUsersMembershipsGrantExample = `authelia users memberships grant auditor review --expires-at 168h
+authelia users memberships grant auditor review --expires-at 2026-12-15T10:00:00Z`
+
+	cmdAutheliaUsersMembershipsRenewShort = "Renew a group membership with its version condition"
+
+	cmdAutheliaUsersMembershipsRenewLong = `Renew the expiry of an existing membership. The --version flag is required and
+must match the version returned by the list or grant command; the update only applies when the persisted version
+still matches, so concurrent renewals are safe. On success the version is incremented. When --expires-at is omitted
+the current expiry is retained.
+`
+
+	cmdAutheliaUsersMembershipsRenewExample = `authelia users memberships renew auditor review --version 1 --expires-at 168h
+authelia users memberships renew auditor review --version 2`
+
+	cmdAutheliaUsersMembershipsRevokeShort = "Revoke an administrator managed group membership"
+
+	cmdAutheliaUsersMembershipsRevokeLong = `Remove the overlay membership row for the specified user and group. This does
+not modify the authentication backend groups, so a same named permanent or static membership is unaffected.
+`
+
+	cmdAutheliaUsersMembershipsRevokeExample = `authelia users memberships revoke auditor review`
+
+	cmdFlagNameVersion   = "version"
+	cmdFlagNameExpiresAt = "expires-at"
+
 	cmdAutheliaUsersSchemaShort = "View user schema"
 
 	cmdAutheliaUsersSchemaLong = `View user schema.

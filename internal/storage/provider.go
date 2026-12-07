@@ -52,6 +52,32 @@ type Provider interface {
 	UpdatePasswordChangedDateByUsername(ctx context.Context, username string, changedAt time.Time) (err error)
 
 	/*
+		Implementation for Administrator Managed Time-Limited Group Memberships.
+	*/
+
+	// CreateUserGroupMembership persists a new user/group membership with version 1.
+	CreateUserGroupMembership(ctx context.Context, membership model.UserGroupMembership) (created model.UserGroupMembership, err error)
+
+	// LoadUserGroupMembership loads a single user/group membership row, returning ErrGroupMembershipNotFound when absent.
+	LoadUserGroupMembership(ctx context.Context, username, group string) (membership *model.UserGroupMembership, err error)
+
+	// LoadUserGroupMembershipsByUsername loads every membership row for a user including expired rows.
+	LoadUserGroupMembershipsByUsername(ctx context.Context, username string) (memberships []model.UserGroupMembership, err error)
+
+	// LoadActiveGroupNamesByUsername returns the group names of the user's permanent or unexpired memberships at now.
+	LoadActiveGroupNamesByUsername(ctx context.Context, username string, now time.Time) (groups []string, err error)
+
+	// RenewUserGroupMembership conditionally updates the expiry of a membership only when expectedVersion matches the
+	// persisted version, incrementing the version on success.
+	RenewUserGroupMembership(ctx context.Context, username, group string, expectedVersion int, expiresAt *time.Time, now time.Time) (updated model.UserGroupMembership, err error)
+
+	// DeleteUserGroupMembership removes the overlay membership row for a user and group.
+	DeleteUserGroupMembership(ctx context.Context, username, group string) (err error)
+
+	// DeleteUserGroupMembershipsByUsername removes every overlay membership row of a user.
+	DeleteUserGroupMembershipsByUsername(ctx context.Context, username string) (err error)
+
+	/*
 		Implementation for Basic User Information.
 	*/
 
