@@ -37,6 +37,7 @@ var Keys = []string{
 	"administration.elevated_session.require_second_factor",
 	"administration.enable_user_management",
 	"administration.enabled",
+	"administration.invitation.lifespan",
 	"authentication_backend.external_identity.providers",
 	"authentication_backend.external_identity.providers[].authentication_methods_reference",
 	"authentication_backend.external_identity.providers[].authentication_methods_reference.default",

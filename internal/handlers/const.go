@@ -23,6 +23,11 @@ const (
 	// ActionAdminResetPassword is the string representation of the action for which the token has been produced when
 	// an administrator initiated the password reset.
 	ActionAdminResetPassword = "AdminResetPassword"
+
+	// ActionUserInvitation is the string representation of the action for which a one-time user invitation token has
+	// been produced. It is distinct from the password reset actions so a reset token can never activate an invitation
+	// and vice versa.
+	ActionUserInvitation = "UserInvitation"
 )
 
 const (
@@ -143,6 +148,15 @@ var (
 	messageUserSelfResetForbidden                = middlewares.ErrorMessageUserSelfResetForbidden
 	messageUserNoEmail                           = middlewares.ErrorMessageUserNoEmail
 	messageUnableToSendPasswordResetEmail        = middlewares.ErrorMessageUserPasswordResetEmailFailed
+	messageUnableToCreateUserInvitation          = middlewares.ErrorMessageUserInvitationCreateFailed
+	messageUnableToSendUserInvitationEmail       = middlewares.ErrorMessageUserInvitationEmailFailed
+	messageInvitationAlreadyPending              = middlewares.ErrorMessageUserInvitationAlreadyPending
+	messageInvitationNotFound                    = middlewares.ErrorMessageInvitationNotFound
+	messageInvitationTokenInvalid                = middlewares.ErrorMessageInvitationTokenInvalid
+	messageInvitationTokenExpired                = middlewares.ErrorMessageInvitationTokenExpired
+	messageInvitationAlreadyAccepted             = middlewares.ErrorMessageInvitationAlreadyAccepted
+	messageInvitationRevoked                     = middlewares.ErrorMessageInvitationRevoked
+	messageUnableToAcceptInvitation              = middlewares.ErrorMessageInvitationAcceptFailed
 	messageGroupNotFound                         = middlewares.ErrorMessageGroupNotFound
 	messageGroupAlreadyExists                    = middlewares.ErrorMessageGroupAlreadyExists
 	messageGroupNameRequired                     = middlewares.ErrorMessageGroupNameRequired

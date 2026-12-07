@@ -1061,6 +1061,11 @@ func testAdminRoutesUsers() []string {
 		"DELETE /api/admin/users/{username}",
 		"POST /api/admin/users/{username}/password/change",
 		"POST /api/admin/users/{username}/password/reset",
+		"GET /api/admin/invitations",
+		"POST /api/admin/invitations",
+		"POST /api/admin/invitations/{jti}/revoke",
+		"DELETE /api/admin/invitations/{jti}",
+		"DELETE /api/admin/users/{username}/invitation",
 	}
 }
 

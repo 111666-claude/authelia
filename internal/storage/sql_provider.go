@@ -121,6 +121,15 @@ func NewSQLProvider(config *schema.Configuration, name, driverName, dataSourceNa
 
 		sqlDeleteIdentityVerificationsByUsername: fmt.Sprintf(queryFmtDeleteIdentityVerificationsByUsername, tableIdentityVerification),
 
+		sqlInsertUserInvitation:                 fmt.Sprintf(queryFmtInsertUserInvitation, tableUserInvitations),
+		sqlSelectUserInvitation:                 fmt.Sprintf(queryFmtSelectUserInvitation, tableUserInvitations),
+		sqlSelectLatestUserInvitationByUsername: fmt.Sprintf(queryFmtSelectLatestUserInvitationByUsername, tableUserInvitations),
+		sqlSelectUserInvitations:                fmt.Sprintf(queryFmtSelectUserInvitations, tableUserInvitations),
+		sqlClaimUserInvitation:                  fmt.Sprintf(queryFmtClaimUserInvitation, tableUserInvitations),
+		sqlRevokeUserInvitation:                 fmt.Sprintf(queryFmtRevokeUserInvitation, tableUserInvitations),
+		sqlDeleteUserInvitation:                 fmt.Sprintf(queryFmtDeleteUserInvitation, tableUserInvitations),
+		sqlDeleteUserInvitationsByUsername:      fmt.Sprintf(queryFmtDeleteUserInvitationsByUsername, tableUserInvitations),
+
 		sqlInsertOneTimeCode:            fmt.Sprintf(queryFmtInsertOTC, tableOneTimeCode),
 		sqlConsumeOneTimeCode:           fmt.Sprintf(queryFmtConsumeOTC, tableOneTimeCode),
 		sqlRevokeOneTimeCode:            fmt.Sprintf(queryFmtRevokeOTC, tableOneTimeCode),
@@ -358,6 +367,16 @@ type SQLProvider struct {
 	sqlSelectIdentityVerification  string
 
 	sqlDeleteIdentityVerificationsByUsername string
+
+	// Table: user_invitations.
+	sqlInsertUserInvitation                 string
+	sqlSelectUserInvitation                 string
+	sqlSelectLatestUserInvitationByUsername string
+	sqlSelectUserInvitations                string
+	sqlClaimUserInvitation                  string
+	sqlRevokeUserInvitation                 string
+	sqlDeleteUserInvitation                 string
+	sqlDeleteUserInvitationsByUsername      string
 
 	// Table: one_time_code.
 	sqlInsertOneTimeCode            string

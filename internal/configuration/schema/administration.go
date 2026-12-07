@@ -13,12 +13,19 @@ type Administration struct {
 	Enabled              bool                          `koanf:"enabled" yaml:"enabled" toml:"enabled" json:"enabled" jsonschema:"default=false,title=Enabled" jsonschema_description:"Enables administration interface features."`
 	AdminGroup           string                        `koanf:"admin_group" yaml:"admin_group" toml:"admin_group" json:"admin_group" jsonschema:"default=authelia-admin,title=Admin Group" jsonschema_description:"The Group that will allow a user to access authelia administration features."`
 	EnableUserManagement bool                          `koanf:"enable_user_management" yaml:"enable_user_management" toml:"enable_user_management" json:"enable_user_management" jsonschema:"default=false,title=Enable User Management" jsonschema_description:"Enables the user management interface for users with the admin_group group."`
+	Invitation           AdministrationInvitation      `koanf:"invitation" yaml:"invitation,omitempty" toml:"invitation,omitempty" json:"invitation,omitempty" jsonschema:"title=User Invitation" jsonschema_description:"Options for the optional user invitation mode of the user management endpoints."`
 	ElevatedSession      AdministrationElevatedSession `koanf:"elevated_session" yaml:"elevated_session,omitempty" toml:"elevated_session,omitempty" json:"elevated_session,omitempty" jsonschema:"title=Elevated Session" jsonschema_description:"Administration options for obtaining an administrator Elevated Session which is required for the administration features."`
 }
 
 // IsUserManagementEnabled returns true when both the administration features and user management are enabled.
 func (a Administration) IsUserManagementEnabled() bool {
 	return a.Enabled && a.EnableUserManagement
+}
+
+// AdministrationInvitation represents the tunable aspects of the administrator user invitation flow.
+type AdministrationInvitation struct {
+	// Lifespan is the duration an invitation token remains valid after it is generated.
+	Lifespan time.Duration `koanf:"lifespan" yaml:"lifespan,omitempty" toml:"lifespan,omitempty" json:"lifespan,omitempty" jsonschema:"title=Invitation Lifespan,default=24 hours" jsonschema_description:"The lifespan of a one-time user invitation token after which it is considered expired and can no longer activate the pending account."`
 }
 
 // AdministrationElevatedSession represents the tunable aspects of the administrator elevated session.
@@ -37,6 +44,9 @@ var DefaultAdministrationConfiguration = Administration{
 	Enabled:              false,
 	AdminGroup:           "authelia-admin",
 	EnableUserManagement: false,
+	Invitation: AdministrationInvitation{
+		Lifespan: time.Hour * 24,
+	},
 	ElevatedSession: AdministrationElevatedSession{
 		CodeLifespan:      time.Minute * 5,
 		ElevationLifespan: time.Minute * 30,

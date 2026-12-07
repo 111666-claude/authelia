@@ -455,6 +455,16 @@ identity_validation:
   ## permit_unauthenticated_bind option must not be enabled.
   # enable_user_management: false
 
+  ## User invitation flow used by the optional invitation mode of the user management create endpoint. When an
+  ## administrator creates a user in invitation mode, a pending (not yet activated) account and a one-time token are
+  ## retained and the recipient is emailed a link to verify their identity and set a compliant initial password. The
+  ## token can be used exactly once; expiry, revocation, and concurrent or repeated acceptance never activate the
+  ## account more than once. The invitation token is signed with the identity_validation reset_password jwt_secret.
+  # invitation:
+    ## The lifespan of a one-time user invitation token after it is generated. Once it elapses the token is expired and
+    ## can no longer activate the pending account.
+    # lifespan: '24 hours'
+
   ## Administrator Elevated Session flow. Adjusts the flow which requires administrators to obtain an elevated session
   ## before they can use the administration features.
   # elevated_session:

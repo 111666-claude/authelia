@@ -64,6 +64,10 @@ var (
 
 	// ErrMultipleRowsAffected is returned when a query which should affect a single row affects several.
 	ErrMultipleRowsAffected = errors.New("multiple rows affected")
+
+	// ErrUserInvitationNotClaimed is returned when a user invitation could not be atomically claimed or revoked because
+	// it does not exist or is already in a terminal state (accepted, revoked, or expired).
+	ErrUserInvitationNotClaimed = errors.New("user invitation is not claimable")
 )
 
 // Error formats for the storage provider.

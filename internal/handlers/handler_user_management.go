@@ -58,6 +58,12 @@ func NewUserPOST(ctx *middlewares.AutheliaCtx) {
 		return
 	}
 
+	// Optional invitation mode: when the request marks itself as an invitation, the account is kept pending with a
+	// one-time token instead of requiring an immediate password. The legacy direct creation path below is unchanged.
+	if maybeHandleInviteUserCreate(ctx, newUserRequest) {
+		return
+	}
+
 	if err = validatePasswordLength(newUserRequest.Password); err != nil {
 		ctx.Logger.WithError(err).Debugf("Unable to create user '%s' as their password does not meet the password policy", newUserRequest.Username)
 		ctx.Response.SetStatusCode(fasthttp.StatusBadRequest)

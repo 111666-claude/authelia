@@ -747,6 +747,122 @@ func (mr *MockStorageMockRecorder) LoadIdentityVerification(ctx, jti any) *gomoc
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadIdentityVerification", reflect.TypeOf((*MockStorage)(nil).LoadIdentityVerification), ctx, jti)
 }
 
+// ClaimUserInvitation mocks base method.
+func (m *MockStorage) ClaimUserInvitation(ctx context.Context, jti string, ip model.NullIP, now time.Time) (*model.UserInvitation, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ClaimUserInvitation", ctx, jti, ip, now)
+	ret0, _ := ret[0].(*model.UserInvitation)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ClaimUserInvitation indicates an expected call of ClaimUserInvitation.
+func (mr *MockStorageMockRecorder) ClaimUserInvitation(ctx, jti, ip, now any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ClaimUserInvitation", reflect.TypeOf((*MockStorage)(nil).ClaimUserInvitation), ctx, jti, ip, now)
+}
+
+// DeleteUserInvitation mocks base method.
+func (m *MockStorage) DeleteUserInvitation(ctx context.Context, jti string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteUserInvitation", ctx, jti)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeleteUserInvitation indicates an expected call of DeleteUserInvitation.
+func (mr *MockStorageMockRecorder) DeleteUserInvitation(ctx, jti any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserInvitation", reflect.TypeOf((*MockStorage)(nil).DeleteUserInvitation), ctx, jti)
+}
+
+// DeleteUserInvitationsByUsername mocks base method.
+func (m *MockStorage) DeleteUserInvitationsByUsername(ctx context.Context, username string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteUserInvitationsByUsername", ctx, username)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// DeleteUserInvitationsByUsername indicates an expected call of DeleteUserInvitationsByUsername.
+func (mr *MockStorageMockRecorder) DeleteUserInvitationsByUsername(ctx, username any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserInvitationsByUsername", reflect.TypeOf((*MockStorage)(nil).DeleteUserInvitationsByUsername), ctx, username)
+}
+
+// LoadLatestUserInvitationByUsername mocks base method.
+func (m *MockStorage) LoadLatestUserInvitationByUsername(ctx context.Context, username string) (*model.UserInvitation, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadLatestUserInvitationByUsername", ctx, username)
+	ret0, _ := ret[0].(*model.UserInvitation)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadLatestUserInvitationByUsername indicates an expected call of LoadLatestUserInvitationByUsername.
+func (mr *MockStorageMockRecorder) LoadLatestUserInvitationByUsername(ctx, username any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadLatestUserInvitationByUsername", reflect.TypeOf((*MockStorage)(nil).LoadLatestUserInvitationByUsername), ctx, username)
+}
+
+// LoadUserInvitation mocks base method.
+func (m *MockStorage) LoadUserInvitation(ctx context.Context, jti string) (*model.UserInvitation, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadUserInvitation", ctx, jti)
+	ret0, _ := ret[0].(*model.UserInvitation)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadUserInvitation indicates an expected call of LoadUserInvitation.
+func (mr *MockStorageMockRecorder) LoadUserInvitation(ctx, jti any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadUserInvitation", reflect.TypeOf((*MockStorage)(nil).LoadUserInvitation), ctx, jti)
+}
+
+// LoadUserInvitations mocks base method.
+func (m *MockStorage) LoadUserInvitations(ctx context.Context, limit int) ([]model.UserInvitation, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadUserInvitations", ctx, limit)
+	ret0, _ := ret[0].([]model.UserInvitation)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadUserInvitations indicates an expected call of LoadUserInvitations.
+func (mr *MockStorageMockRecorder) LoadUserInvitations(ctx, limit any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadUserInvitations", reflect.TypeOf((*MockStorage)(nil).LoadUserInvitations), ctx, limit)
+}
+
+// RevokeUserInvitation mocks base method.
+func (m *MockStorage) RevokeUserInvitation(ctx context.Context, jti string, ip model.NullIP, now time.Time) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "RevokeUserInvitation", ctx, jti, ip, now)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// RevokeUserInvitation indicates an expected call of RevokeUserInvitation.
+func (mr *MockStorageMockRecorder) RevokeUserInvitation(ctx, jti, ip, now any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RevokeUserInvitation", reflect.TypeOf((*MockStorage)(nil).RevokeUserInvitation), ctx, jti, ip, now)
+}
+
+// SaveUserInvitation mocks base method.
+func (m *MockStorage) SaveUserInvitation(ctx context.Context, invitation model.UserInvitation) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SaveUserInvitation", ctx, invitation)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// SaveUserInvitation indicates an expected call of SaveUserInvitation.
+func (mr *MockStorageMockRecorder) SaveUserInvitation(ctx, invitation any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SaveUserInvitation", reflect.TypeOf((*MockStorage)(nil).SaveUserInvitation), ctx, invitation)
+}
+
 // LoadOAuth2BlacklistedJTI mocks base method.
 func (m *MockStorage) LoadOAuth2BlacklistedJTI(ctx context.Context, clientID, signature string) (*model.OAuth2BlacklistedJTI, error) {
 	m.ctrl.T.Helper()

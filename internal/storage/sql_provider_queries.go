@@ -94,6 +94,51 @@ const (
 )
 
 const (
+	queryFmtSelectUserInvitation = `
+		SELECT id, jti, username, email, created_by, created_at, expires_at, issued_ip, accepted_at, accepted_ip, revoked_at, revoked_ip
+		FROM %s
+		WHERE jti = ?;`
+
+	queryFmtSelectLatestUserInvitationByUsername = `
+		SELECT id, jti, username, email, created_by, created_at, expires_at, issued_ip, accepted_at, accepted_ip, revoked_at, revoked_ip
+		FROM %s
+		WHERE username = ?
+		ORDER BY created_at DESC, id DESC
+		LIMIT 1;`
+
+	queryFmtSelectUserInvitations = `
+		SELECT id, jti, username, email, created_by, created_at, expires_at, issued_ip, accepted_at, accepted_ip, revoked_at, revoked_ip
+		FROM %s
+		ORDER BY created_at DESC, id DESC
+		LIMIT ?;`
+
+	queryFmtInsertUserInvitation = `
+		INSERT INTO %s (jti, username, email, created_by, created_at, expires_at, issued_ip)
+		VALUES (?, ?, ?, ?, ?, ?, ?);`
+
+	// queryFmtClaimUserInvitation is the atomic one-time activation. The conditional predicates make two concurrent
+	// accepts race for the same row such that exactly one update affects a row; the expiry predicate uses the clock
+	// supplied by the caller so tests can freeze and advance time.
+	queryFmtClaimUserInvitation = `
+		UPDATE %s
+		SET accepted_at = ?, accepted_ip = ?
+		WHERE jti = ? AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > ?;`
+
+	queryFmtRevokeUserInvitation = `
+		UPDATE %s
+		SET revoked_at = ?, revoked_ip = ?
+		WHERE jti = ? AND accepted_at IS NULL AND revoked_at IS NULL;`
+
+	queryFmtDeleteUserInvitation = `
+		DELETE FROM %s
+		WHERE jti = ?;`
+
+	queryFmtDeleteUserInvitationsByUsername = `
+		DELETE FROM %s
+		WHERE username = ?;`
+)
+
+const (
 	queryFmtSelectOTCBySignatureAndUsername = `
 		SELECT id, public_id, signature, issued, issued_ip, expires, username, intent, consumed, consumed_ip, revoked, revoked_ip, code
 		FROM %s

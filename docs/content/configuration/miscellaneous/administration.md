@@ -65,6 +65,30 @@ depends on the [authentication backend](../first-factor/introduction.md) support
 does not: its groups are an attribute of each user, so the group administration pages are not available and group
 membership is edited on the user instead. The LDAP backend supports group management.
 
+### invitation
+
+Options for the optional invitation mode of the user management create endpoint. When an administrator creates a user
+in invitation mode (`"invite": true` on `POST /api/admin/users`, or the dedicated `POST /api/admin/invitations`
+endpoint), Authelia retains a pending account protected by an unknown random password together with a one-time signed
+token, and emails the recipient a link to verify the account identity and set a compliant initial password. The
+pending account cannot sign in until the invitation is accepted.
+
+The token is bound to the username, signed with the [reset password JWT secret](../identity-validation/reset-password.md),
+and its identifier is stored in the database. Acceptance claims the invitation record atomically before setting the
+password, so the token can activate the account exactly once: an expired token, an administrator revocation, a repeated
+submission, or two concurrent accepts never activate the account a second time, and only one concurrent accept succeeds.
+Administrators can list invitations with `GET /api/admin/invitations` and revoke a pending invitation with
+`POST /api/admin/invitations/{jti}/revoke` (or `DELETE /api/admin/users/{username}/invitation`). If the invitation email
+cannot be delivered, the pending account and its invitation record are rolled back so no half-finished account is left
+behind. The legacy direct creation path, where the administrator supplies the password at creation, remains unchanged.
+
+#### lifespan
+
+{{< confkey type="duration" default="24 hours" required="no" >}}
+
+The lifespan of a one-time user invitation token after it is generated. Once it elapses the token is expired and can
+no longer activate the pending account; a new invitation can then be issued for the same user.
+
 ### elevated_session
 
 Administrators must obtain an elevated session before they can use the administration features. These options

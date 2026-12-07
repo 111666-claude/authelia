@@ -228,6 +228,38 @@ type Provider interface {
 	LoadIdentityVerification(ctx context.Context, jti string) (verification *model.IdentityVerification, err error)
 
 	/*
+		Implementation for User Invitations.
+	*/
+
+	// SaveUserInvitation saves a one-time user invitation record to the storage provider.
+	SaveUserInvitation(ctx context.Context, invitation model.UserInvitation) (err error)
+
+	// LoadUserInvitation loads a user invitation by its token JTI without applying any lifecycle validation.
+	LoadUserInvitation(ctx context.Context, jti string) (invitation *model.UserInvitation, err error)
+
+	// LoadLatestUserInvitationByUsername loads the most recently created invitation for a username.
+	LoadLatestUserInvitationByUsername(ctx context.Context, username string) (invitation *model.UserInvitation, err error)
+
+	// LoadUserInvitations loads up to limit invitations ordered by newest first.
+	LoadUserInvitations(ctx context.Context, limit int) (invitations []model.UserInvitation, err error)
+
+	// ClaimUserInvitation atomically marks the invitation identified by jti as accepted at now with the supplied IP.
+	// It returns the updated invitation. The claim succeeds exactly once: a concurrent or repeated claim, a revoked
+	// invitation, or an invitation expired at now affects no rows and returns an error wrapping ErrUserInvitationNotClaimed.
+	ClaimUserInvitation(ctx context.Context, jti string, ip model.NullIP, now time.Time) (invitation *model.UserInvitation, err error)
+
+	// RevokeUserInvitation marks a pending invitation as revoked. It returns ErrUserInvitationNotClaimed when the
+	// invitation does not exist, was already accepted, or was already revoked.
+	RevokeUserInvitation(ctx context.Context, jti string, ip model.NullIP, now time.Time) (err error)
+
+	// DeleteUserInvitation deletes a single invitation record by its JTI. Used to roll back an invitation whose email
+	// could not be delivered.
+	DeleteUserInvitation(ctx context.Context, jti string) (err error)
+
+	// DeleteUserInvitationsByUsername deletes every invitation record for a specific user.
+	DeleteUserInvitationsByUsername(ctx context.Context, username string) (err error)
+
+	/*
 		Implementation for Identity Verification (OTP).
 	*/
 

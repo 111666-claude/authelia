@@ -1948,6 +1948,417 @@ paths:
       security:
         - authelia_auth: []
           csrf_token: []
+  /api/admin/invitations:
+    get:
+      operationId: getAdminUserInvitations
+      summary: List User Invitations
+      description: >
+        Lists every user invitation known to the storage provider, newest first. It requires an elevated administrator
+        session and user management to be enabled. The signed one-time tokens are never returned.
+      tags:
+        - Administration
+      parameters:
+        - in: query
+          name: limit
+          required: false
+          description: Maximum number of invitations to return. Defaults to 500.
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/handlers.UserInvitations.Response'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "500":
+          description: Internal Server Error. The code is user_invitation_create_failed or operation_failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
+    post:
+      operationId: postAdminUserInvitation
+      summary: Create User Invitation
+      description: >
+        Creates a pending user account together with a one-time invitation token and emails the recipient a link to
+        verify their identity and set a compliant initial password. The request body is the same user create schema
+        as POST /api/admin/users; the invitation mode is selected with "invite": true (or the dedicated semantics of
+        this endpoint, which always creates an invitation). A valid mail address and the required user attributes are
+        mandatory; no password is accepted or stored for the pending account. If the invitation email cannot be sent
+        the pending account and token are rolled back so no half-finished account remains. It requires an elevated
+        administrator session and user management to be enabled.
+      tags:
+        - Administration
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/handlers.AdminUser.Create'
+      responses:
+        "201":
+          description: Invitation created and email sent.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "207":
+          description: The invitation was created but user metadata could not be created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.Warning'
+        "400":
+          description: >
+            Bad Request. The code is one of invalid_request, user_username_required, user_username_invalid,
+            password_policy, user_display_name_invalid, group_name_invalid, user_email_invalid, group_not_found,
+            user_invalid or user_email_invalid (an invitation requires a valid mail address).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "409":
+          description: >
+            Conflict. The username already exists (user_already_exists), the account is activated, or a pending
+            invitation already exists for the user (user_invitation_already_pending).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "500":
+          description: Internal Server Error. The code is user_invitation_create_failed or user_invitation_email_failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
+  /api/admin/invitations/{jti}/revoke:
+    parameters:
+      - in: path
+        name: jti
+        required: true
+        description: The UUID JTI of the invitation token.
+        schema:
+          type: string
+          format: uuid
+    post:
+      operationId: revokeAdminUserInvitation
+      summary: Revoke User Invitation
+      description: >
+        Revokes a pending invitation so its one-time token can no longer activate the account. Revoking an accepted or
+        already revoked invitation returns 409 with invitation_already_accepted or invitation_revoked; an unknown JTI
+        returns 404 invitation_not_found. It requires an elevated administrator session and user management enabled.
+      tags:
+        - Administration
+      responses:
+        "200":
+          description: Invitation revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "400":
+          description: The JTI is not a valid UUID. The code is invitation_not_found or invalid_request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "404":
+          description: Invitation not found. The code is invitation_not_found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "409":
+          description: The invitation is already accepted or revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "500":
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
+  /api/admin/invitations/{jti}:
+    parameters:
+      - in: path
+        name: jti
+        required: true
+        description: The UUID JTI of the invitation token.
+        schema:
+          type: string
+          format: uuid
+    delete:
+      operationId: deleteAdminUserInvitation
+      summary: Delete (Revoke) User Invitation
+      description: The DELETE method is an alias of the revoke endpoint for the same JTI.
+      tags:
+        - Administration
+      responses:
+        "200":
+          description: Invitation revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "404":
+          description: Invitation not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "409":
+          description: The invitation is already accepted or revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "500":
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
+  /api/admin/users/{username}/invitation:
+    parameters:
+      - $ref: '#/components/parameters/admin.username'
+    delete:
+      operationId: revokeAdminUserInvitationByUser
+      summary: Revoke Latest User Invitation
+      description: >
+        Revokes the most recent invitation of the named user, allowing the administration UI to revoke an invitation
+        from the user row without knowing the token JTI. It requires an elevated administrator session and user
+        management enabled.
+      tags:
+        - Administration
+      responses:
+        "200":
+          description: Invitation revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "400":
+          $ref: '#/components/responses/admin.BadUsername'
+        "403":
+          $ref: '#/components/responses/admin.Forbidden'
+        "404":
+          description: No invitation exists for the user. The code is invitation_not_found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "409":
+          description: The latest invitation is already accepted or revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "500":
+          description: Internal Server Error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
+  /api/invitations/verify:
+    post:
+      operationId: verifyUserInvitation
+      summary: Verify User Invitation Token
+      description: >
+        Validates a one-time invitation token without consuming it and returns the account identity (username, display
+        name and email) and expiry so the recipient can confirm they are setting a password for the correct account.
+        The token is the bearer credential delivered by email; the portal CSRF token is required by the route
+        middleware. Available when user management is enabled.
+      tags:
+        - User Invitation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/handlers.UserInvitation.TokenRequest'
+      responses:
+        "200":
+          description: The token is valid and pending.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/handlers.UserInvitation.VerifyResponse'
+        "400":
+          description: The token is malformed, has an invalid signature or action, or has expired (invitation_token_invalid / invitation_token_expired / invalid_request).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          description: CSRF rejection.
+          content:
+            text/plain:
+              schema:
+                type: string
+                examples:
+                  - '403 Forbidden'
+        "404":
+          description: The invitation record does not exist. The code is invitation_not_found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "409":
+          description: The invitation was already accepted or revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "429":
+          $ref: '#/components/responses/admin.TooManyRequests'
+      security:
+        - {}
+        - csrf_token: []
+  /api/invitations/accept:
+    post:
+      operationId: acceptUserInvitation
+      summary: Accept User Invitation and Set Password
+      description: >
+        The public acceptance endpoint. The recipient submits the one-time token and their chosen compliant password.
+        The invitation is claimed atomically before the password is set, so an expired, revoked, repeated, or
+        concurrent acceptance activates the pending account at most once: exactly one concurrent request succeeds and
+        the others receive invitation_already_accepted (409), invitation_revoked (409), or invitation_token_expired
+        (400). On success the account is activated and the new password can be used for first-factor authentication.
+        The portal CSRF token is required by the route middleware; the token itself is the bearer credential.
+      tags:
+        - User Invitation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/handlers.UserInvitation.AcceptRequest'
+      responses:
+        "200":
+          description: Invitation accepted and account activated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "400":
+          description: >
+            Bad Request. The code is invalid_request, invitation_token_invalid, invitation_token_expired,
+            password_policy or password_backend_complexity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          description: CSRF rejection.
+          content:
+            text/plain:
+              schema:
+                type: string
+                examples:
+                  - '403 Forbidden'
+        "404":
+          description: The invitation record does not exist. The code is invitation_not_found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "409":
+          description: The invitation was already accepted or revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "429":
+          $ref: '#/components/responses/admin.TooManyRequests'
+        "500":
+          description: Internal Server Error. The code is invitation_accept_failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - {}
+        - csrf_token: []
+  /api/invitations:
+    delete:
+      operationId: revokeUserInvitationByTokenHolder
+      summary: Revoke User Invitation by Token
+      description: >
+        Allows the token holder (the recipient) to revoke an invitation they did not initiate, mirroring the
+        self-service password reset revocation endpoint. The request body carries the token.
+      tags:
+        - User Invitation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/handlers.UserInvitation.TokenRequest'
+      responses:
+        "200":
+          description: Invitation revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "400":
+          description: Invalid or expired token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          description: CSRF rejection.
+          content:
+            text/plain:
+              schema:
+                type: string
+                examples:
+                  - '403 Forbidden'
+        "404":
+          description: Invitation not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "409":
+          description: The invitation is already accepted or revoked.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "429":
+          $ref: '#/components/responses/admin.TooManyRequests'
+      security:
+        - {}
+        - csrf_token: []
   /api/admin/groups:
     get:
       operationId: getAdminGroups
@@ -5242,17 +5653,41 @@ components:
           type: object
           additionalProperties: true
     handlers.AdminUser.Create:
-      description: A user to create. The password is required and is never returned.
+      description: >
+        A user to create. In the legacy direct creation mode (the default) the password is required, must satisfy the
+        password policy, and is never returned. In optional invitation mode ("invite": true) the password must be
+        omitted and a valid mail address is required; a pending account and a one-time invitation token are created and
+        emailed to the recipient, who sets their own compliant password at the accept endpoint. The invitation token
+        expires after administration.invitation.lifespan, can be revoked by an administrator, and can be accepted
+        exactly once; expiry, revocation, and concurrent or repeated acceptance never activate the account twice.
       allOf:
         - $ref: '#/components/schemas/handlers.AdminUser'
         - type: object
           required:
             - 'username'
-            - 'password'
           properties:
             password:
               type: string
               format: password
+              description: >
+                The initial password for direct creation. Ignored and must be omitted when invite is true; in invitation
+                mode the recipient chooses the password when accepting the invitation.
+            invite:
+              type: boolean
+              default: false
+              description: >
+                When true the user is created in pending invitation mode instead of being given an immediate password.
+                An invitation email with a one-time token is sent to the user's mail address. A send_invitation alias
+                and a "mode": "invite" value are also accepted.
+            send_invitation:
+              type: boolean
+              default: false
+              description: Alias of invite.
+            mode:
+              type: string
+              enum: ['direct', 'invite', 'invitation']
+              default: direct
+              description: Alternative way to select invitation mode; "invite" and "invitation" enable it.
     handlers.AdminUser.Update:
       description: >
         The attribute values of an update. Only the attributes named in the update_mask query parameter are read. The
@@ -5333,6 +5768,100 @@ components:
           type: string
           examples:
             - dev
+    handlers.UserInvitation:
+      type: object
+      description: An administrator-visible user invitation. The signed one-time token is never returned.
+      properties:
+        id:
+          type: integer
+          format: int64
+        jti:
+          type: string
+          format: uuid
+          description: The unique identifier of the one-time token; used by the revoke path.
+        username:
+          type: string
+        email:
+          type: string
+          format: email
+        created_by:
+          type: string
+          description: The username of the administrator who created the invitation.
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [pending, accepted, revoked, expired]
+          description: The lifecycle status computed at request time.
+        accepted_at:
+          type: string
+          format: date-time
+          nullable: true
+        revoked_at:
+          type: string
+          format: date-time
+          nullable: true
+    handlers.UserInvitations.Response:
+      type: object
+      properties:
+        status:
+          type: string
+          examples:
+            - OK
+        data:
+          type: object
+          properties:
+            invitations:
+              type: array
+              items:
+                $ref: '#/components/schemas/handlers.UserInvitation'
+    handlers.UserInvitation.VerifyResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          examples:
+            - OK
+        data:
+          type: object
+          properties:
+            username:
+              type: string
+            display_name:
+              type: string
+            email:
+              type: string
+              format: email
+            status:
+              type: string
+              enum: [pending]
+            expires_at:
+              type: string
+              format: date-time
+    handlers.UserInvitation.AcceptRequest:
+      type: object
+      required:
+        - 'token'
+        - 'password'
+      properties:
+        token:
+          type: string
+          description: The signed one-time invitation token from the email link.
+        password:
+          type: string
+          format: password
+          description: The new initial password chosen by the recipient; it must satisfy the password policy and backend complexity requirements.
+    handlers.UserInvitation.TokenRequest:
+      type: object
+      required:
+        - 'token'
+      properties:
+        token:
+          type: string
     handlers.UserInfo:
       type: object
       properties:

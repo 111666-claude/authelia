@@ -293,6 +293,22 @@ func newRouterMain(config *schema.Configuration, providers middlewares.Providers
 		r.DELETE("/api/reset-password", middlewareAPI(middlewares.RequireCSRFToken(rateLimitResetPasswordFinish(handlers.ResetPasswordDELETE))))
 	}
 
+	if config.Administration.IsUserManagementEnabled() {
+		// The invitation endpoints are token-authenticated (the one-time secret is the bearer credential delivered by
+		// email) and mirror the reset-password flow: the portal page establishes the CSRF token and the consumption
+		// routes share the reset-password token rate limit.
+		rateLimitInvitation := middlewares.NewRateLimiter(middlewares.WithRateLimitConfig(config.Server.Endpoints.RateLimits.ResetPasswordFinish), middlewares.WithRateLimitCollector(providers.GarbageCollector)).Middleware()
+
+		r.POST("/api/invitations/verify", middlewareAPI(middlewares.RequireCSRFToken(rateLimitInvitation(handlers.InvitationVerifyPOST))))
+		r.POST("/api/invitations/accept", middlewareAPI(middlewares.RequireCSRFToken(rateLimitInvitation(handlers.InvitationAcceptPOST))))
+		r.DELETE("/api/invitations", middlewareAPI(middlewares.RequireCSRFToken(rateLimitInvitation(handlers.InvitationRevokeDELETE))))
+
+		// Singular resource aliases mirroring the /api/reset-password naming convention.
+		r.POST("/api/invitation/verify", middlewareAPI(middlewares.RequireCSRFToken(rateLimitInvitation(handlers.InvitationVerifyPOST))))
+		r.POST("/api/invitation/accept", middlewareAPI(middlewares.RequireCSRFToken(rateLimitInvitation(handlers.InvitationAcceptPOST))))
+		r.DELETE("/api/invitation", middlewareAPI(middlewares.RequireCSRFToken(rateLimitInvitation(handlers.InvitationRevokeDELETE))))
+	}
+
 	if !config.AuthenticationBackend.PasswordChange.Disable {
 		delayerPasswordChange := middlewares.NewTimingAttackDelay(10, time.Second).SetRecord(true)
 
@@ -483,6 +499,13 @@ func registerAdminRoutes(r *router.Router, config *schema.Configuration, provide
 	r.POST("/api/admin/users/{username}/password/change", middlewareAdminElevated(handlers.AdminChangePasswordPOST))
 
 	r.POST("/api/admin/users/{username}/password/reset", middlewareAdminReset(handlers.AdminResetPasswordPOST))
+
+	r.GET("/api/admin/invitations", middlewareAdminElevated(handlers.UserInvitationListGET))
+	r.POST("/api/admin/invitations", middlewareAdminElevated(handlers.UserInvitationCreatePOST))
+	r.POST("/api/admin/invitations/{jti}/revoke", middlewareAdminElevated(handlers.UserInvitationRevokePOST))
+	r.DELETE("/api/admin/invitations/{jti}", middlewareAdminElevated(handlers.UserInvitationDeleteDELETE))
+
+	r.DELETE("/api/admin/users/{username}/invitation", middlewareAdminElevated(handlers.UserInvitationRevokeByUserDELETE))
 }
 
 // RegisterOpenIDConnectRoutes handles registration of OpenID Connect 1.0 routes.

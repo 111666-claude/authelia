@@ -44,6 +44,10 @@ func DeleteUserData(ctx context.Context, provider Provider, username string, ip 
 		errs = append(errs, fmt.Errorf("error deleting the pending identity verifications: %w", err))
 	}
 
+	if err = provider.DeleteUserInvitationsByUsername(ctx, username); err != nil {
+		errs = append(errs, fmt.Errorf("error deleting the user invitations: %w", err))
+	}
+
 	errs = append(errs, deleteUserExternalIdentityLinks(ctx, provider, username)...)
 
 	if err = provider.RevokeOAuth2SessionsByUsername(ctx, username); err != nil {

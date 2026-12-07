@@ -50,6 +50,11 @@
     "env": "AUTHELIA_ADMINISTRATION_ENABLED"
   },
   {
+    "path": "administration.invitation.lifespan",
+    "secret": false,
+    "env": "AUTHELIA_ADMINISTRATION_INVITATION_LIFESPAN"
+  },
+  {
     "path": "authentication_backend.file.password.algorithm",
     "secret": false,
     "env": "AUTHELIA_AUTHENTICATION_BACKEND_FILE_PASSWORD_ALGORITHM"

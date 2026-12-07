@@ -26,7 +26,15 @@ func ValidateAdministration(config *schema.Configuration, validator *schema.Stru
 		validator.PushWarning(fmt.Errorf(errFmtAdministrationAdminGroupInvalid, config.Administration.AdminGroup))
 	}
 
+	validateAdministrationInvitation(&config.Administration.Invitation)
+
 	validateAdministrationElevatedSession(&config.Administration.ElevatedSession, validator)
+}
+
+func validateAdministrationInvitation(config *schema.AdministrationInvitation) {
+	if config.Lifespan <= 0 {
+		config.Lifespan = schema.DefaultAdministrationConfiguration.Invitation.Lifespan
+	}
 }
 
 func validateAdministrationElevatedSession(config *schema.AdministrationElevatedSession, validator *schema.StructValidator) {

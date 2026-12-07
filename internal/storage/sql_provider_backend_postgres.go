@@ -73,6 +73,15 @@ func NewPostgreSQLProvider(config *schema.Configuration, caCertPool *x509.CertPo
 	provider.sqlSelectIdentityVerification = provider.db.Rebind(provider.sqlSelectIdentityVerification)
 	provider.sqlDeleteIdentityVerificationsByUsername = provider.db.Rebind(provider.sqlDeleteIdentityVerificationsByUsername)
 
+	provider.sqlInsertUserInvitation = provider.db.Rebind(provider.sqlInsertUserInvitation)
+	provider.sqlSelectUserInvitation = provider.db.Rebind(provider.sqlSelectUserInvitation)
+	provider.sqlSelectLatestUserInvitationByUsername = provider.db.Rebind(provider.sqlSelectLatestUserInvitationByUsername)
+	provider.sqlSelectUserInvitations = provider.db.Rebind(provider.sqlSelectUserInvitations)
+	provider.sqlClaimUserInvitation = provider.db.Rebind(provider.sqlClaimUserInvitation)
+	provider.sqlRevokeUserInvitation = provider.db.Rebind(provider.sqlRevokeUserInvitation)
+	provider.sqlDeleteUserInvitation = provider.db.Rebind(provider.sqlDeleteUserInvitation)
+	provider.sqlDeleteUserInvitationsByUsername = provider.db.Rebind(provider.sqlDeleteUserInvitationsByUsername)
+
 	provider.sqlInsertOneTimeCode = provider.db.Rebind(provider.sqlInsertOneTimeCode)
 	provider.sqlConsumeOneTimeCode = provider.db.Rebind(provider.sqlConsumeOneTimeCode)
 	provider.sqlRevokeOneTimeCode = provider.db.Rebind(provider.sqlRevokeOneTimeCode)

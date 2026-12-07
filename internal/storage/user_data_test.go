@@ -36,6 +36,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().DeletePreferredDuoDevice(ctx, "john").Return(nil),
 					provider.EXPECT().RevokeRecoveryCodesByUsername(ctx, "john", ip).Return(nil),
 					provider.EXPECT().DeleteIdentityVerificationsByUsername(ctx, "john").Return(nil),
+					provider.EXPECT().DeleteUserInvitationsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().LoadExternalIdentityLinksByUsername(ctx, "john").Return([]model.ExternalIdentityLink{{ID: 4}, {ID: 7}}, nil),
 					provider.EXPECT().DeleteExternalIdentityLink(ctx, "john", 4).Return(nil),
 					provider.EXPECT().DeleteExternalIdentityLink(ctx, "john", 7).Return(nil),
@@ -56,6 +57,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().DeletePreferredDuoDevice(ctx, "john").Return(nil),
 					provider.EXPECT().RevokeRecoveryCodesByUsername(ctx, "john", ip).Return(nil),
 					provider.EXPECT().DeleteIdentityVerificationsByUsername(ctx, "john").Return(nil),
+					provider.EXPECT().DeleteUserInvitationsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().LoadExternalIdentityLinksByUsername(ctx, "john").Return(nil, storage.ErrNoExternalIdentityLink),
 					provider.EXPECT().RevokeOAuth2SessionsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserPreferencesByUsername(ctx, "john").Return(nil),
@@ -74,6 +76,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().DeletePreferredDuoDevice(ctx, "john").Return(errors.New("duo")),
 					provider.EXPECT().RevokeRecoveryCodesByUsername(ctx, "john", ip).Return(errors.New("recovery")),
 					provider.EXPECT().DeleteIdentityVerificationsByUsername(ctx, "john").Return(errors.New("verifications")),
+					provider.EXPECT().DeleteUserInvitationsByUsername(ctx, "john").Return(errors.New("invitations")),
 					provider.EXPECT().LoadExternalIdentityLinksByUsername(ctx, "john").Return([]model.ExternalIdentityLink{{ID: 4}, {ID: 7}}, nil),
 					provider.EXPECT().DeleteExternalIdentityLink(ctx, "john", 4).Return(errors.New("link four")),
 					provider.EXPECT().DeleteExternalIdentityLink(ctx, "john", 7).Return(errors.New("link seven")),
@@ -88,6 +91,7 @@ func TestDeleteUserData(t *testing.T) {
 				"error deleting the preferred Duo device: duo\n" +
 				"error revoking the recovery codes: recovery\n" +
 				"error deleting the pending identity verifications: verifications\n" +
+				"error deleting the user invitations: invitations\n" +
 				"error deleting the external identity link with id '4': link four\n" +
 				"error deleting the external identity link with id '7': link seven\n" +
 				"error revoking the OAuth 2.0 sessions: sessions\n" +
@@ -104,6 +108,7 @@ func TestDeleteUserData(t *testing.T) {
 					provider.EXPECT().DeletePreferredDuoDevice(ctx, "john").Return(nil),
 					provider.EXPECT().RevokeRecoveryCodesByUsername(ctx, "john", ip).Return(nil),
 					provider.EXPECT().DeleteIdentityVerificationsByUsername(ctx, "john").Return(nil),
+					provider.EXPECT().DeleteUserInvitationsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().LoadExternalIdentityLinksByUsername(ctx, "john").Return(nil, errors.New("links")),
 					provider.EXPECT().RevokeOAuth2SessionsByUsername(ctx, "john").Return(nil),
 					provider.EXPECT().DeleteUserPreferencesByUsername(ctx, "john").Return(nil),

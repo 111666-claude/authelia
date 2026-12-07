@@ -55,6 +55,15 @@ var (
 	ErrorMessageUserSelfResetForbidden          = ErrorMessage{Code: "user_self_reset_forbidden", Message: "An administrator cannot send themselves a password reset. Use the password change in the user settings."}
 	ErrorMessageUserNoEmail                     = ErrorMessage{Code: "user_no_email", Message: "The user has no email address. Change their password directly instead."}
 	ErrorMessageUserPasswordResetEmailFailed    = ErrorMessage{Code: "user_password_reset_email_failed", Message: "Unable to send password reset email."}
+	ErrorMessageUserInvitationCreateFailed      = ErrorMessage{Code: "user_invitation_create_failed", Message: "Unable to create the user invitation."}
+	ErrorMessageUserInvitationEmailFailed       = ErrorMessage{Code: "user_invitation_email_failed", Message: "Unable to send the user invitation email."}
+	ErrorMessageUserInvitationAlreadyPending    = ErrorMessage{Code: "user_invitation_already_pending", Message: "A pending invitation already exists for this user."}
+	ErrorMessageInvitationNotFound              = ErrorMessage{Code: "invitation_not_found", Message: "Invitation not found."}
+	ErrorMessageInvitationTokenInvalid          = ErrorMessage{Code: "invitation_token_invalid", Message: "The invitation token is invalid."}
+	ErrorMessageInvitationTokenExpired          = ErrorMessage{Code: "invitation_token_expired", Message: "The invitation has expired and can no longer be accepted."}
+	ErrorMessageInvitationAlreadyAccepted       = ErrorMessage{Code: "invitation_already_accepted", Message: "The invitation has already been accepted."}
+	ErrorMessageInvitationRevoked               = ErrorMessage{Code: "invitation_revoked", Message: "The invitation has been revoked."}
+	ErrorMessageInvitationAcceptFailed          = ErrorMessage{Code: "invitation_accept_failed", Message: "Unable to accept the invitation."}
 	ErrorMessageGroupNotFound                   = ErrorMessage{Code: "group_not_found", Message: "Group not found."}
 	ErrorMessageGroupAlreadyExists              = ErrorMessage{Code: "group_already_exists", Message: "Group already exists."}
 	ErrorMessageGroupNameRequired               = ErrorMessage{Code: "group_name_required", Message: "Group name is required."}
@@ -114,6 +123,15 @@ var ErrorMessages = []ErrorMessage{
 	ErrorMessageUserSelfResetForbidden,
 	ErrorMessageUserNoEmail,
 	ErrorMessageUserPasswordResetEmailFailed,
+	ErrorMessageUserInvitationCreateFailed,
+	ErrorMessageUserInvitationEmailFailed,
+	ErrorMessageUserInvitationAlreadyPending,
+	ErrorMessageInvitationNotFound,
+	ErrorMessageInvitationTokenInvalid,
+	ErrorMessageInvitationTokenExpired,
+	ErrorMessageInvitationAlreadyAccepted,
+	ErrorMessageInvitationRevoked,
+	ErrorMessageInvitationAcceptFailed,
 	ErrorMessageGroupNotFound,
 	ErrorMessageGroupAlreadyExists,
 	ErrorMessageGroupNameRequired,

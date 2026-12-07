@@ -514,6 +514,7 @@ func TestValidateAdministration(t *testing.T) {
 				Enabled:              tc.enabled,
 				EnableUserManagement: tc.userMgmt,
 				AdminGroup:           group,
+				Invitation:           schema.DefaultAdministrationConfiguration.Invitation,
 				ElevatedSession:      tc.expected,
 			}, config.Administration)
 
