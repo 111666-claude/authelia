@@ -331,6 +331,8 @@ func TestUserSession_RequiresPersistenceShouldConsiderEveryField(t *testing.T) {
 		"Expires":           true,
 		"RemoteNetwork":     true,
 		"RemoteNetworkBits": true,
+		"CreatedAt":         true,
+		"Device":            true,
 	}
 
 	fields := reflect.TypeFor[UserSession]()

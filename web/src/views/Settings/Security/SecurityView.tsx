@@ -17,6 +17,7 @@ import { Configuration } from "@models/Configuration";
 import { UserSessionElevation, getUserSessionElevation } from "@services/UserSessionElevation";
 import IdentityVerificationDialog from "@views/Settings/Common/IdentityVerificationDialog";
 import SecondFactorDialog from "@views/Settings/Common/SecondFactorDialog";
+import ActiveSessions from "@views/Settings/Security/ActiveSessions";
 import ChangePasswordDialog from "@views/Settings/Security/ChangePasswordDialog";
 
 interface PasswordChangeButtonProps {
@@ -246,6 +247,10 @@ const SettingsView = function () {
                                 translate={translate}
                                 handleChangePassword={handleChangePassword}
                             />
+                        </div>
+
+                        <div className="p-2 md:p-6">
+                            <ActiveSessions />
                         </div>
                     </div>
                 </Card>

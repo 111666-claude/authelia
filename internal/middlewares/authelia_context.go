@@ -583,6 +583,12 @@ func (ctx *AutheliaCtx) RemoteIP() net.IP {
 	return RequestCtxRemoteIP(ctx.RequestCtx)
 }
 
+// UserAgent returns the User-Agent header of the request, which the session strategy captures as the device summary of
+// a new session.
+func (ctx *AutheliaCtx) UserAgent() string {
+	return string(ctx.Request.Header.UserAgent())
+}
+
 // GetXForwardedURL returns the parsed X-Forwarded-Proto, X-Forwarded-Host, and X-Forwarded-URI request header as a
 // *[url.URL]. The scheme must be http, https, ws, or wss, and the host must be valid per [utils.IsHostHeaderValid], so
 // a host carrying userinfo, a path, a query, a fragment, or markup is rejected rather than parsed.

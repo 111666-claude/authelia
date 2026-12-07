@@ -51,6 +51,7 @@ export const StatePath = basePath + "/api/state";
 export const UserInfoPath = basePath + "/api/user/info";
 export const UserInfo2FAMethodPath = basePath + "/api/user/info/2fa_method";
 export const UserSessionElevationPath = basePath + "/api/user/session/elevation";
+export const UserSessionsPath = basePath + "/api/user/sessions";
 export const UserExternalIdentityLinksPath = basePath + "/api/user/identity/links";
 export const UserExternalIdentityLinkPath = basePath + "/api/user/identity/link";
 export const UserExternalIdentityLinkPendingPath = basePath + "/api/user/identity/link/pending";

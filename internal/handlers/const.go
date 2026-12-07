@@ -147,6 +147,9 @@ var (
 	messageGroupAlreadyExists                    = middlewares.ErrorMessageGroupAlreadyExists
 	messageGroupNameRequired                     = middlewares.ErrorMessageGroupNameRequired
 	messageUnableToCreateGroup                   = middlewares.ErrorMessageGroupCreateFailed
+	messageUserSessionNotFound                   = middlewares.ErrorMessageUserSessionNotFound
+	messageUserSessionIDRequired                 = middlewares.ErrorMessageUserSessionIDRequired
+	messageUserSessionIDInvalid                  = middlewares.ErrorMessageUserSessionIDInvalid
 )
 
 const (

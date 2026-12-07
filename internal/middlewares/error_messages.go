@@ -67,6 +67,9 @@ var (
 	ErrorMessageExternalIdentityLinkNonePending = ErrorMessage{Code: "external_identity_link_none_pending", Message: "There is no external account awaiting a decision."}
 	ErrorMessageExternalIdentityLinkConflict    = ErrorMessage{Code: "external_identity_link_conflict", Message: "That external account is already linked."}
 	ErrorMessageExternalIdentityUnlinkFailed    = ErrorMessage{Code: "external_identity_unlink_failed", Message: "Unable to remove the external account link."}
+	ErrorMessageUserSessionNotFound             = ErrorMessage{Code: "user_session_not_found", Message: "The active session was not found."}
+	ErrorMessageUserSessionIDRequired           = ErrorMessage{Code: "user_session_id_required", Message: "A session identifier is required."}
+	ErrorMessageUserSessionIDInvalid            = ErrorMessage{Code: "user_session_id_invalid", Message: "The session identifier is not correctly encoded."}
 )
 
 // ErrorMessages is every ErrorMessage returned by the API.
@@ -126,4 +129,7 @@ var ErrorMessages = []ErrorMessage{
 	ErrorMessageExternalIdentityLinkNonePending,
 	ErrorMessageExternalIdentityLinkConflict,
 	ErrorMessageExternalIdentityUnlinkFailed,
+	ErrorMessageUserSessionNotFound,
+	ErrorMessageUserSessionIDRequired,
+	ErrorMessageUserSessionIDInvalid,
 }

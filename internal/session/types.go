@@ -84,6 +84,16 @@ type Provider interface {
 	// domain, except the sessions with one of the excluded public identifiers, attempting every domain and returning
 	// the failures joined.
 	DestroyByUsername(ctx context.Context, username string, exclude ...string) (err error)
+
+	// ListByUsername returns owner readable information about every active session of the given username on every
+	// configured session cookie domain, attempting every domain and returning the failures joined. The session which
+	// made the request is marked current using its public identifier.
+	ListByUsername(ctx context.Context, username, currentPublicID string) (infos []SessionInfo, err error)
+
+	// DestroyByPublicID removes the single session of the given username stored against the given public identifier on
+	// the configured session cookie domain, attempting every domain and returning the failures joined. It returns
+	// ErrSessionNotFound when no domain holds a live session of the user matching the identifier.
+	DestroyByPublicID(ctx context.Context, username, publicID string) (err error)
 }
 
 // The Strategy is the main interface consumers of this API should be using. This allows inspecting the session config,
@@ -157,6 +167,15 @@ type Strategy interface {
 	// except the sessions with one of the excluded public identifiers, attempting every session and returning the
 	// failures joined. It doesn't affect the cookies of any request.
 	DestroyByUsername(ctx context.Context, username string, exclude ...string) (err error)
+
+	// ListByUsername returns owner readable information about every active session of the given username for the cookie
+	// domain of this Strategy. The session with the given current public identifier is marked as the current session.
+	ListByUsername(ctx context.Context, username, currentPublicID string) (infos []SessionInfo, err error)
+
+	// DestroyByPublicID removes the single session of the given username stored against the given public identifier for
+	// the cookie domain of this Strategy, including its authorization index. It returns ErrSessionNotFound when no live
+	// session of the user matches the identifier, and never touches another session.
+	DestroyByPublicID(ctx context.Context, username, publicID string) (err error)
 }
 
 // The AuthzStrategy is the restricted view of a Strategy for the authorization endpoints. It resolves the session from

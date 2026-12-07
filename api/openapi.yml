@@ -1454,6 +1454,80 @@ paths:
         - {}
         - authelia_auth: []
           csrf_token: []
+  /api/user/sessions:
+    get:
+      operationId: getUserSessions
+      summary: Active Sessions
+      description: >
+        Lists every active session of the authenticated user across every configured session cookie domain. Each
+        entry describes the device which established the session, its recent activity, its expiration, and the random
+        public identifier it can be revoked with. The session which made the request is marked as the current session.
+      tags:
+        - User Information
+      responses:
+        "200":
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/handlers.UserSessions.Response'
+        "403":
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+                examples:
+                  - '403 Forbidden'
+      security:
+        - authelia_auth: []
+  /api/user/sessions/{sessionID}:
+    delete:
+      operationId: deleteUserSession
+      summary: Revoke Session
+      description: >
+        Revokes a single active session of the authenticated user, identified by its public identifier. The revoked
+        session is invalid on its next request, including requests which only present the authorization cookie, while
+        every other session of the user stays active. Revoking the current session also discards its cookies.
+      tags:
+        - User Information
+      parameters:
+        - in: path
+          name: sessionID
+          description: The public identifier of the session to revoke.
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Successful Operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.OK'
+        "400":
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+        "403":
+          description: Forbidden
+          content:
+            text/plain:
+              schema:
+                type: string
+                examples:
+                  - '403 Forbidden'
+        "404":
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/middlewares.Response.KO'
+      security:
+        - authelia_auth: []
+          csrf_token: []
   /api/admin/session/elevation:
     get:
       operationId: getAdminSessionElevation
@@ -5442,6 +5516,62 @@ components:
               type: integer
               examples:
                 - 300
+    handlers.UserSessions.Response:
+      type: object
+      properties:
+        status:
+          type: string
+          examples:
+            - OK
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/handlers.UserSession.Info'
+    handlers.UserSession.Info:
+      type: object
+      properties:
+        id:
+          description: The random public identifier the owner references the session with when revoking it.
+          type: string
+        cookie_domain:
+          description: The configured session cookie domain the session is scoped to.
+          type: string
+        device:
+          $ref: '#/components/schemas/handlers.UserSession.Device'
+        created_at:
+          description: The time the session was first established.
+          type: string
+          format: date-time
+        last_activity:
+          description: The most recent time an authenticated request was recorded against the session.
+          type: string
+          format: date-time
+        expires:
+          description: The time the session expires. Absent for a session which doesn't expire.
+          type: string
+          format: date-time
+        current:
+          description: Indicates if this is the session which made the request.
+          type: boolean
+    handlers.UserSession.Device:
+      type: object
+      properties:
+        browser:
+          description: The name of the user agent, or Unknown when it can't be determined.
+          type: string
+        operating_system:
+          description: The operating system name, or Unknown when it can't be determined.
+          type: string
+        platform:
+          description: The coarse device class.
+          type: string
+          enum:
+            - mobile
+            - tablet
+            - desktop
+        user_agent:
+          description: The raw User-Agent header presented when the session was created, truncated.
+          type: string
     handlers.ElevationStart.Response:
       type: object
       properties:

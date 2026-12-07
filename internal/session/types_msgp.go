@@ -20,6 +20,24 @@ import (
 //msgp:replace authorization.AuthenticationMethodsReferences with:MessagePackAMR
 //msgp:replace net.IP with:[]byte
 
+// DeviceInfo is the owner readable summary of the device which established a session, derived from the User-Agent
+// header presented when the session was created. The raw header is retained verbatim as it may carry detail none of
+// the derived fields captures, and is truncated to DeviceUserAgentMaxLength when captured.
+type DeviceInfo struct {
+	// Browser is the name of the user agent such as Firefox or Chrome, and UnknownDevice when it can't be determined.
+	Browser string `msg:"b,omitempty"`
+
+	// OperatingSystem is the operating system name such as Windows, macOS, Android, or iOS, and UnknownDevice when it
+	// can't be determined.
+	OperatingSystem string `msg:"os,omitempty"`
+
+	// Platform is the coarse device class: mobile, tablet, or desktop.
+	Platform string `msg:"pl,omitempty"`
+
+	// UserAgent is the raw User-Agent header the device presented when the session was created, truncated.
+	UserAgent string `msg:"ua,omitempty"`
+}
+
 // UserSession is the structure representing the session of a user.
 type UserSession struct {
 	CookieDomain string `msg:"d"`
@@ -45,6 +63,15 @@ type UserSession struct {
 	KeepMeLoggedIn bool  `msg:"r"`
 	LastActivity   int64 `msg:"act"`
 	Expires        int64 `msg:"x,omitempty"`
+
+	// CreatedAt is the unix time the authenticated session was first established on the device which holds it. It is
+	// set once when the session is created and retained across identifier regenerations, which preserve the session.
+	CreatedAt int64 `msg:"ca,omitempty"`
+
+	// Device describes the user agent which established the session, captured from the request headers at creation so
+	// the owner can recognize the device in the list of their active sessions. It's only ever presented back to the
+	// owner of the session and never participates in authentication.
+	Device *DeviceInfo `msg:"dev,omitempty"`
 
 	FirstFactorAuthnTimestamp  int64 `msg:"ffa,omitempty"`
 	SecondFactorAuthnTimestamp int64 `msg:"mfa,omitempty"`

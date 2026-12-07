@@ -1370,16 +1370,21 @@ func (r *churningRepository) create(ctx context.Context, issuer, username string
 type testContext struct {
 	context.Context
 
-	cookies  map[string]string
-	jar      map[string]*http.Cookie
-	set      int
-	cleared  []*http.Cookie
-	authz    bool
-	remoteIP net.IP
+	cookies   map[string]string
+	jar       map[string]*http.Cookie
+	set       int
+	cleared   []*http.Cookie
+	authz     bool
+	remoteIP  net.IP
+	userAgent string
 }
 
 func (c *testContext) RemoteIP() net.IP {
 	return c.remoteIP
+}
+
+func (c *testContext) UserAgent() string {
+	return c.userAgent
 }
 
 func (c *testContext) GetCookie(name string) string {
@@ -1609,6 +1614,13 @@ func newTestCookie(label string) string {
 
 func newTestContext() *testContext {
 	return &testContext{Context: context.Background(), cookies: map[string]string{}, jar: map[string]*http.Cookie{}, remoteIP: testRemoteIP}
+}
+
+func newTestDeviceContext(userAgent string) *testContext {
+	ctx := newTestContext()
+	ctx.userAgent = userAgent
+
+	return ctx
 }
 
 func newTestRepository() *testRepository {

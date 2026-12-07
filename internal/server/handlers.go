@@ -303,6 +303,9 @@ func newRouterMain(config *schema.Configuration, providers middlewares.Providers
 	r.POST("/api/user/info", middleware1FA(handlers.UserInfoPOST))
 	r.POST("/api/user/info/2fa_method", middleware1FA(handlers.MethodPreferencePOST))
 
+	r.GET("/api/user/sessions", middleware1FA(handlers.UserSessionsGET))
+	r.DELETE("/api/user/sessions/{sessionID}", middleware1FA(handlers.UserSessionDELETE))
+
 	if config.Administration.Enabled {
 		registerAdminRoutes(r, config, providers)
 	}

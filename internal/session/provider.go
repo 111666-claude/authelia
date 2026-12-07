@@ -79,6 +79,76 @@ func (d DefaultProvider) DestroyByUsername(ctx context.Context, username string,
 	return errors.Join(errs...)
 }
 
+// ListByUsername implements the Provider interface. The domains are visited in a sorted order so the joined sessions
+// and failures are reported deterministically, and the session which made the request is marked current.
+func (d DefaultProvider) ListByUsername(ctx context.Context, username, currentPublicID string) (infos []SessionInfo, err error) {
+	domains := make([]string, 0, len(d.strategies))
+
+	for domain := range d.strategies {
+		domains = append(domains, domain)
+	}
+
+	sort.Strings(domains)
+
+	var errs []error
+
+	infos = make([]SessionInfo, 0)
+
+	for _, domain := range domains {
+		domainInfos, lerr := d.strategies[domain].ListByUsername(ctx, username, currentPublicID)
+		if lerr != nil {
+			errs = append(errs, fmt.Errorf("error listing the sessions on the cookie domain '%s': %w", domain, lerr))
+
+			continue
+		}
+
+		infos = append(infos, domainInfos...)
+	}
+
+	return infos, errors.Join(errs...)
+}
+
+// DestroyByPublicID implements the Provider interface. The public identifier is unique per session rather than per
+// domain, so the first domain which holds a matching session performs the revocation. The domains are visited in a
+// sorted order so the outcome is deterministic, and a domain which reports any error other than ErrSessionNotFound
+// stops the search and joins the error, as it may hold the matching session.
+func (d DefaultProvider) DestroyByPublicID(ctx context.Context, username, publicID string) (err error) {
+	domains := make([]string, 0, len(d.strategies))
+
+	for domain := range d.strategies {
+		domains = append(domains, domain)
+	}
+
+	sort.Strings(domains)
+
+	var errs []error
+
+	found := false
+
+	for _, domain := range domains {
+		if derr := d.strategies[domain].DestroyByPublicID(ctx, username, publicID); derr != nil {
+			if errors.Is(derr, ErrSessionNotFound) {
+				continue
+			}
+
+			errs = append(errs, fmt.Errorf("error destroying the session on the cookie domain '%s': %w", domain, derr))
+
+			continue
+		}
+
+		found = true
+	}
+
+	switch {
+	case len(errs) != 0:
+		return errors.Join(errs...)
+	case !found:
+		return ErrSessionNotFound
+	default:
+		return nil
+	}
+}
+
 var (
 	_ Provider = (*DefaultProvider)(nil)
 )

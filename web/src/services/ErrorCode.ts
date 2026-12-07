@@ -57,6 +57,9 @@ export type ErrorCode =
     | "user_self_demote_forbidden"
     | "user_self_password_change_forbidden"
     | "user_self_reset_forbidden"
+    | "user_session_id_invalid"
+    | "user_session_id_required"
+    | "user_session_not_found"
     | "user_update_mask_invalid"
     | "user_username_invalid"
     | "user_username_required"
@@ -119,6 +122,9 @@ export const ErrorCodeTranslationKeys: Record<ErrorCode, string> = {
         "An administrator cannot change their own password here, use the password change in the user settings",
     user_self_reset_forbidden:
         "An administrator cannot send themselves a password reset, use the password change in the user settings",
+    user_session_id_invalid: "The session identifier is not correctly encoded",
+    user_session_id_required: "A session identifier is required",
+    user_session_not_found: "The active session was not found",
     user_update_mask_invalid: "The update mask is missing or contains an unsupported field",
     user_username_invalid:
         "The username must be 1 to 100 characters of letters, numbers, periods, hyphens and underscores, or a valid email address",

@@ -432,5 +432,15 @@
 	"{{size}} / page": "{{size}} / page",
 	"{{start}}-{{end}} of {{total}}": "{{start}}-{{end}} of {{total}}",
 	"{{used}} of {{total}} codes used": "{{used}} of {{total}} codes used",
-	"{{when, datetime}}": "{{when, datetime}}"
+	"{{when, datetime}}": "{{when, datetime}}",
+	"Active Sessions": "Active Sessions",
+	"Revoke Session": "Revoke Session",
+	"This device": "This device",
+	"Last active": "Last active",
+	"No active sessions found": "No active sessions found",
+	"There was an issue retrieving your active sessions": "There was an issue retrieving your active sessions",
+	"There was a problem revoking the session": "There was a problem revoking the session",
+	"The session was revoked successfully": "The session was revoked successfully",
+	"Session": "Session",
+	"The device described as {{device}} will be signed out on its next request. The other devices signed in to your account stay signed in.": "The device described as {{device}} will be signed out on its next request. The other devices signed in to your account stay signed in."
 }

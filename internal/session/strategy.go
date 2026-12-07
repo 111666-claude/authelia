@@ -188,6 +188,8 @@ func (p *DefaultStrategy) Save(ctx Context, session *UserSession) (err error) {
 		}
 	}
 
+	p.captureDevice(ctx, session)
+
 	p.anchor(ctx, session)
 
 	p.adoptCSRFSecret(ctx, session)

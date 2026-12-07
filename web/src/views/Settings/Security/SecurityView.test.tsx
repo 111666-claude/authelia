@@ -81,6 +81,10 @@ vi.mock("@views/Settings/Security/ChangePasswordDialog", () => ({
     ),
 }));
 
+vi.mock("@views/Settings/Security/ActiveSessions", () => ({
+    default: () => <div data-testid="active-sessions" />,
+}));
+
 const getElevationMock = vi.mocked(getUserSessionElevation);
 
 const elevated = { elevated: true, skip_second_factor: false } as any;
@@ -119,6 +123,11 @@ describe("rendering", () => {
         expect(screen.getByTestId("identity-dialog")).toBeInTheDocument();
         expect(screen.getByTestId("second-factor-dialog")).toBeInTheDocument();
         expect(screen.getByTestId("change-password-dialog")).toBeInTheDocument();
+    });
+
+    it("renders the active sessions panel", () => {
+        render(<SecurityView />);
+        expect(screen.getByTestId("active-sessions")).toBeInTheDocument();
     });
 
     it("fetches the user info and configuration on mount", () => {

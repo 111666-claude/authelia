@@ -189,5 +189,8 @@
 	"Your browser does not support the WebAuthn protocol": "Your browser does not support the WebAuthn protocol",
 	"Your password must be changed before you can continue": "Your password must be changed before you can continue",
 	"Your supplied password does not meet the password policy requirements": "Your supplied password does not meet the password policy requirements",
-	"or": "or"
+	"or": "or",
+	"The active session was not found.": "The active session was not found.",
+	"A session identifier is required.": "A session identifier is required.",
+	"The session identifier is not correctly encoded.": "The session identifier is not correctly encoded."
 }
