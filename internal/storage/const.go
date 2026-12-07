@@ -24,6 +24,7 @@ const (
 	tableTOTPHistory               = "totp_history"
 	tableUserOpaqueIdentifier      = "user_opaque_identifier"
 	tableUserMetadata              = "user_metadata"
+	tableUserAuditLog              = "user_audit_log"
 	tableUserExternalIdentityLinks = "user_external_identity_links"
 	tableUserPreferences           = "user_preferences"
 	tableWebAuthnCredentials       = "webauthn_credentials" //nolint:gosec // This is a table name, not a credential.
@@ -134,6 +135,7 @@ const (
 	hmacNameSession              = "session"
 	hmacNameSessionAuthz         = "session_authz"
 	hmacNameSessionCSRF          = "session_csrf"
+	hmacNameUserAudit            = "user_audit"
 )
 
 const (

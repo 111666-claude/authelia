@@ -467,6 +467,8 @@ func registerAdminRoutes(r *router.Router, config *schema.Configuration, provide
 
 	r.GET("/api/admin/user-fields", middlewareAdminElevated(handlers.UserManagementAttributesGET))
 
+	r.GET("/api/admin/user-audit", middlewareAdminElevated(handlers.UserAuditEventsGET))
+
 	r.GET("/api/admin/users", middlewareAdminElevated(handlers.AllUsersInfoGET))
 	r.POST("/api/admin/users", middlewareAdminElevated(handlers.NewUserPOST))
 

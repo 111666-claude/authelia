@@ -42,9 +42,9 @@ func (p *SQLProvider) SchemaEncryptionRotateHMACKey(ctx context.Context, name st
 		size, table, desc = sha256.BlockSize, tableSession, "sessions"
 	case hmacNameExternalIdentityLink:
 		return p.schemaEncryptionRotateHMACKeyExternalIdentityLink(ctx)
-	case hmacNameSessionAuthz:
-		size = sha256.BlockSize
-	case hmacNameSessionCSRF:
+	case hmacNameSessionAuthz, hmacNameSessionCSRF, hmacNameUserAudit:
+		// These keys protect no truncatable table (the audit table survives rotation: anonymized targets become
+		// unlinkable to new rows while the retained history is kept).
 		size = sha256.BlockSize
 	default:
 		return fmt.Errorf("unknown key name '%s'", name)

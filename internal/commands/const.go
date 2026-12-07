@@ -655,6 +655,27 @@ prevent excessive database growth and improve performance.`
 authelia storage logs auth prune --older-than 6M --batch-size 50000
 authelia storage logs auth prune --older-than 1y --dry-run`
 
+	cmdAutheliaStorageLogsUserAuditShort = "Manage administrator user change audit logs"
+
+	cmdAutheliaStorageLogsUserAuditLong = "Commands for managing administrator user change audit logs including pruning entries past their retention period and viewing statistics"
+
+	cmdAutheliaStorageLogsUserAuditStatsShort = "Show user change audit log statistics"
+
+	cmdAutheliaStorageLogsUserAuditStatsLong = "Display statistics about the user_audit_log table including the record count."
+
+	cmdAutheliaStorageLogsUserAuditStatsExample = `authelia storage logs user-audit stats`
+
+	cmdAutheliaStorageLogsUserAuditPruneShort = "Prune old administrator user change audit logs"
+
+	cmdAutheliaStorageLogsUserAuditPruneLong = `Prune administrator user change audit logs based on age criteria.
+
+This command helps manage the user_audit_log table. Use this to remove audit
+records older than the configured retention period.`
+
+	cmdAutheliaStorageLogsUserAuditPruneExample = `authelia storage logs user-audit prune --older-than 90d
+authelia storage logs user-audit prune --older-than 6M --batch-size 50000
+authelia storage logs user-audit prune --older-than 1y --dry-run`
+
 	cmdAutheliaConfigShort = "Perform config related actions"
 
 	cmdAutheliaConfigLong = `Perform config related actions.
@@ -880,6 +901,10 @@ const (
 	storageLogsAuth      = "auth"
 	storageLogsAuthPrune = "prune"
 	storageLogsAuthStats = "stats"
+
+	storageLogsUserAudit      = "user-audit"
+	storageLogsUserAuditPrune = "prune"
+	storageLogsUserAuditStats = "stats"
 
 	cmdFlagLogsOlderThan = "older-than"
 	cmdFlagLogsBatchSize = "batch-size"

@@ -2367,6 +2367,130 @@ func runStorageLogsAuthStats(ctx context.Context, w io.Writer, store storage.Pro
 	return nil
 }
 
+// StorageLogsUserAuditPruneRunE is the RunE for the authelia storage logs user-audit prune command.
+func (ctx *CmdCtx) StorageLogsUserAuditPruneRunE(cmd *cobra.Command, args []string) (err error) {
+	defer func() {
+		if err := ctx.providers.StorageProvider.Close(); err != nil {
+			panic(err)
+		}
+	}()
+
+	var (
+		value     string
+		olderThan time.Duration
+		batchSize int
+		dryRun    bool
+	)
+
+	if value, err = cmd.Flags().GetString(cmdFlagLogsOlderThan); err != nil {
+		return err
+	}
+
+	if olderThan, err = utils.ParseDurationString(value); err != nil {
+		return fmt.Errorf("invalid duration: %w", err)
+	}
+
+	if batchSize, err = cmd.Flags().GetInt(cmdFlagLogsBatchSize); err != nil {
+		return err
+	}
+
+	if dryRun, err = cmd.Flags().GetBool(cmdFlagLogsDryRun); err != nil {
+		return err
+	}
+
+	if err = ctx.CheckSchema(); err != nil {
+		return storageWrapCheckSchemaErr(err)
+	}
+
+	return runStorageLogsUserAuditPrune(ctx, cmd.OutOrStdout(), ctx.providers.StorageProvider, olderThan, batchSize, dryRun)
+}
+
+func runStorageLogsUserAuditPrune(ctx context.Context, w io.Writer, store storage.Provider, olderThan time.Duration, batchSize int, dryRun bool) (err error) {
+	if olderThan <= 0 {
+		return fmt.Errorf("duration must be positive, got: %v", olderThan)
+	}
+
+	if batchSize <= 0 {
+		return fmt.Errorf("batch size must be positive, got: %d", batchSize)
+	}
+
+	if dryRun {
+		return runStorageLogsUserAuditPruneDryRun(ctx, w, store, olderThan, batchSize)
+	}
+
+	_, _ = fmt.Fprintf(w, "Deleting user change audit logs older than %v...\n", olderThan)
+
+	results, err := store.PruneUserAuditEvents(ctx, olderThan, batchSize)
+	if err != nil {
+		if results != nil && results.TotalDeleted > 0 {
+			_, _ = fmt.Fprintf(w, "Partially completed: deleted %d records in %d batches before error\n", results.TotalDeleted, results.TotalBatches)
+		}
+
+		return fmt.Errorf("pruning failed: %w", err)
+	}
+
+	if results.TotalDeleted == 0 {
+		_, _ = fmt.Fprintln(w, "No records found to delete.")
+
+		return nil
+	}
+
+	_, _ = fmt.Fprintf(w, "Successfully deleted %d records in %d batches.\n", results.TotalDeleted, results.TotalBatches)
+	_, _ = fmt.Fprintf(w, "Total duration: %.2fs\n", results.TotalTime.Seconds())
+	_, _ = fmt.Fprintf(w, "Average time per batch: %.2fs\n", results.AverageTime.Seconds())
+	_, _ = fmt.Fprintf(w, "Records per second: %d\n", results.RecordsPerSecond)
+
+	return nil
+}
+
+func runStorageLogsUserAuditPruneDryRun(ctx context.Context, w io.Writer, store storage.Provider, olderThan time.Duration, batchSize int) (err error) {
+	_, _ = fmt.Fprintf(w, "DRY RUN: Would delete user change audit logs older than %v...\n", olderThan)
+
+	stats, err := store.GetUserAuditEventsPrunePreview(ctx, olderThan)
+	if err != nil {
+		return fmt.Errorf("failed to get preview: %w", err)
+	}
+
+	if stats.TotalCount == 0 {
+		_, _ = fmt.Fprintln(w, "No records found to delete.")
+
+		return nil
+	}
+
+	_, _ = fmt.Fprintf(w, "Would delete %d records in %d batches\n", stats.TotalCount, (stats.TotalCount+int64(batchSize)-1)/int64(batchSize))
+	_, _ = fmt.Fprintf(w, "Record ID range: %d to %d\n", stats.MinID, stats.MaxID)
+	_, _ = fmt.Fprintf(w, "Batch size: %d\n", batchSize)
+
+	return nil
+}
+
+// StorageLogsUserAuditStatsRunE is the RunE for the authelia storage logs user-audit stats command.
+func (ctx *CmdCtx) StorageLogsUserAuditStatsRunE(cmd *cobra.Command, args []string) (err error) {
+	defer func() {
+		if err := ctx.providers.StorageProvider.Close(); err != nil {
+			panic(err)
+		}
+	}()
+
+	if err = ctx.CheckSchema(); err != nil {
+		return storageWrapCheckSchemaErr(err)
+	}
+
+	return runStorageLogsUserAuditStats(ctx, cmd.OutOrStdout(), ctx.providers.StorageProvider)
+}
+
+func runStorageLogsUserAuditStats(ctx context.Context, w io.Writer, store storage.Provider) (err error) {
+	stats, err := store.GetUserAuditEventsStats(ctx)
+	if err != nil {
+		return fmt.Errorf("failed to get user change audit log statistics: %w", err)
+	}
+
+	_, _ = fmt.Fprintln(w, "User Change Audit Log Statistics:")
+	_, _ = fmt.Fprintf(w, "Total records: %d\n", stats.TotalCount)
+
+	return nil
+}
+
 // StorageCleanOAuth2RunE removes stale OpenID Connect 1.0 consent sessions and everything which cascades from them.
 func (ctx *CmdCtx) StorageCleanOAuth2RunE(cmd *cobra.Command, _ []string) (err error) {
 	var (

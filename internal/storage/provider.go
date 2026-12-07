@@ -495,6 +495,33 @@ type Provider interface {
 	PruneAuthenticationLogs(ctx context.Context, cutoffDuration time.Duration, batchSize int) (results *DeleteAuthLogResults, err error)
 
 	/*
+		Implementation for administrator user change audit logs.
+	*/
+
+	// AppendUserAuditEvents persists the given administrator user change audit events. Only call this after the
+	// underlying user mutation has committed: a failed operation must never be audited. The events must not carry
+	// passwords, tokens, or unredacted secrets.
+	AppendUserAuditEvents(ctx context.Context, events []model.UserAuditEvent) (err error)
+
+	// LoadUserAuditEvents loads a single stable-cursor page of administrator user change audit events matching the
+	// filter, ordered newest first.
+	LoadUserAuditEvents(ctx context.Context, filter model.UserAuditEventFilter) (events []model.UserAuditEvent, err error)
+
+	// AnonymizeUserAuditEventsByTarget replaces the username of the retained audit events of a deleted user with a
+	// keyed digest and marks them as belonging to a deleted target, keeping the minimum information needed to trace
+	// events within the retention period.
+	AnonymizeUserAuditEventsByTarget(ctx context.Context, target string) (err error)
+
+	// GetUserAuditEventsPrunePreview shows what user audit records would be deleted without actually deleting them.
+	GetUserAuditEventsPrunePreview(ctx context.Context, cutoffDuration time.Duration) (stats *DeleteAuthLogStats, err error)
+
+	// GetUserAuditEventsStats retrieves overall statistics for the user audit log table.
+	GetUserAuditEventsStats(ctx context.Context) (stats *DeleteAuthLogStats, err error)
+
+	// PruneUserAuditEvents deletes user audit records older than the specified duration in batches.
+	PruneUserAuditEvents(ctx context.Context, cutoffDuration time.Duration, batchSize int) (results *DeleteAuthLogResults, err error)
+
+	/*
 		Implementation for Schema controls.
 	*/
 

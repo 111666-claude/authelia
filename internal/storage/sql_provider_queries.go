@@ -1182,3 +1182,45 @@ const (
 			) AS batch
 		);`
 )
+
+const (
+	queryFmtInsertUserAuditEvent = `
+	INSERT INTO %s (occurred_at, action, admin, target, target_deleted, field, old_summary, new_summary, remote_ip)
+	VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);`
+
+	// queryFmtSelectUserAuditEvents pages in the stable (occurred_at, id) order, newest first. Every optional filter
+	// and the cursor predicate are appended by buildUserAuditEventsQuery so the placeholders stay ordered.
+	queryFmtSelectUserAuditEvents = `
+	SELECT id, occurred_at, action, admin, target, target_deleted, field, old_summary, new_summary, remote_ip
+	FROM %s`
+
+	queryFmtAnonymizeUserAuditEventsByTarget = `
+	UPDATE %s
+	SET target = ?, target_deleted = TRUE
+	WHERE target = ? AND target_deleted = FALSE;`
+
+	queryFmtDeleteUserAuditEventsBatch = `
+	DELETE FROM %s
+	WHERE id IN (
+		SELECT id FROM (
+			SELECT id
+			FROM %s
+			WHERE occurred_at < ?
+			ORDER BY id
+			LIMIT ?
+		) AS batch
+	);`
+
+	queryFmtSelectTotalMinMaxUserAuditEvents = `
+	SELECT
+		COUNT(*) AS total,
+		COALESCE(MIN(id), 0) AS min,
+		COALESCE(MAX(id), 0) AS max
+	FROM %s
+	WHERE occurred_at < ?;`
+
+	queryFmtSelectUserAuditEventsStats = `
+	SELECT
+		COUNT(*) AS total
+	FROM %s;`
+)

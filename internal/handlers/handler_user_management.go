@@ -111,6 +111,11 @@ func NewUserPOST(ctx *middlewares.AutheliaCtx) {
 	ctx.Logger.WithFields(newAdminAuditFields(ctx, adminSession.Username, "username", newUserRequest.Username)).
 		Info("User was created by admin")
 
+	// The password is deliberately absent: the create event records the target only.
+	recordUserAuditEvents(ctx, []model.UserAuditEvent{
+		newUserAuditEvent(ctx, adminSession.Username, model.UserAuditActionCreate, newUserRequest.Username, "username", nil, newUserRequest.Username),
+	})
+
 	var created *authentication.UserDetailsExtended
 
 	if created, err = ctx.Providers.UserProvider.GetUser(newUserRequest.Username); err != nil {
@@ -335,6 +340,9 @@ func ChangeUserPATCH(ctx *middlewares.AutheliaCtx) {
 
 	ctx.Logger.WithFields(fields).Info("User was modified by admin")
 
+	// The update has committed: only successful mutations produce audit events.
+	recordUserAuditEvents(ctx, buildModifyAuditEvents(ctx, adminUser.Username, userDetails, partialUpdate, providerMask))
+
 	ctx.Response.SetStatusCode(fasthttp.StatusOK)
 	ctx.ReplyOK()
 }
@@ -404,6 +412,24 @@ func DeleteUserDELETE(ctx *middlewares.AutheliaCtx) {
 	fields := newAdminAuditFields(ctx, userSession.Username, "username", username)
 
 	ctx.Logger.WithFields(fields).Info("User was deleted by admin")
+
+	// Record the deletion while the username is still known, then anonymize the retained history so the table keeps
+	// only the minimum traceable information about the deleted user. Both steps follow the user management feature
+	// gate like the other administrator audit writes.
+	recordUserAuditEvents(ctx, []model.UserAuditEvent{
+		newUserAuditEvent(ctx, userSession.Username, model.UserAuditActionDelete, username, "username", nil, nil),
+	})
+
+	if ctx.Configuration.Administration.IsUserManagementEnabled() {
+		if err = ctx.Providers.StorageProvider.AnonymizeUserAuditEventsByTarget(ctx, username); err != nil {
+			ctx.Logger.WithError(err).WithFields(fields).Error("User was deleted but their audit history could not be anonymized")
+
+			ctx.SetStatusCode(fasthttp.StatusMultiStatus)
+			ctx.SetJSONWarning(messageIncompleteUserDeletion)
+
+			return
+		}
+	}
 
 	if err = errors.Join(
 		storage.DeleteUserData(ctx, ctx.Providers.StorageProvider, username, model.NewNullIP(ctx.RemoteIP())),
@@ -533,6 +559,11 @@ func AdminChangePasswordPOST(ctx *middlewares.AutheliaCtx) {
 
 	ctx.Logger.WithFields(newAdminAuditFields(ctx, userSession.Username, "username", username)).
 		Info("User's password was changed by admin")
+
+	// The secret is never part of the event: the password field records the change with no summaries.
+	recordUserAuditEvents(ctx, []model.UserAuditEvent{
+		newUserAuditEvent(ctx, userSession.Username, model.UserAuditActionPasswordChange, username, auditFieldPassword, nil, nil),
+	})
 
 	recordUserPasswordChanged(ctx, username)
 

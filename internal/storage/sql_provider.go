@@ -101,6 +101,13 @@ func NewSQLProvider(config *schema.Configuration, name, driverName, dataSourceNa
 		sqlDeleteUserMetadataByUsername:                fmt.Sprintf(queryFmtDeleteUserMetadataByUsername, tableUserMetadata),
 		sqlUpsertUserMetadataPasswordChangedByUsername: fmt.Sprintf(queryFmtUpsertUserMetadataPasswordChangedByUsername, tableUserMetadata),
 
+		sqlInsertUserAuditEvent:             fmt.Sprintf(queryFmtInsertUserAuditEvent, tableUserAuditLog),
+		sqlSelectUserAuditEvents:            fmt.Sprintf(queryFmtSelectUserAuditEvents, tableUserAuditLog),
+		sqlAnonymizeUserAuditEventsByTarget: fmt.Sprintf(queryFmtAnonymizeUserAuditEventsByTarget, tableUserAuditLog),
+		sqlDeleteUserAuditEventsBatch:       fmt.Sprintf(queryFmtDeleteUserAuditEventsBatch, tableUserAuditLog, tableUserAuditLog),
+		sqlSelectTotalMinMaxUserAuditEvents: fmt.Sprintf(queryFmtSelectTotalMinMaxUserAuditEvents, tableUserAuditLog),
+		sqlSelectUserAuditEventsStats:       fmt.Sprintf(queryFmtSelectUserAuditEventsStats, tableUserAuditLog),
+
 		sqlUpsertSession:                     fmt.Sprintf(queryFmtUpsertSession, tableSession),
 		sqlSelectSession:                     fmt.Sprintf(queryFmtSelectSession, tableSession),
 		sqlSelectSessionByPublicID:           fmt.Sprintf(queryFmtSelectSessionByPublicID, tableSession),
@@ -337,6 +344,14 @@ type SQLProvider struct {
 	sqlUpsertUserMetadataPasswordChangedByUsername string
 	sqlUpsertUserMetadataSignInByUsername          string
 
+	// Table: user_audit_log.
+	sqlInsertUserAuditEvent             string
+	sqlSelectUserAuditEvents            string
+	sqlAnonymizeUserAuditEventsByTarget string
+	sqlDeleteUserAuditEventsBatch       string
+	sqlSelectTotalMinMaxUserAuditEvents string
+	sqlSelectUserAuditEventsStats       string
+
 	// Table: session.
 	sqlUpsertSession                     string
 	sqlSelectSession                     string
@@ -552,6 +567,7 @@ type SQLProviderKeys struct {
 	recoveryCodeHMAC []byte
 
 	externalIdentityLinkHMAC []byte
+	userAuditHMAC            []byte
 }
 
 func (p *SQLProvider) conn(ctx context.Context) (conn SQLXConnection) {
@@ -620,6 +636,10 @@ func (p *SQLProvider) StartupCheck() (err error) {
 
 	if p.keys.externalIdentityLinkHMAC, err = p.getHMACExternalIdentityLink(ctx); err != nil {
 		return fmt.Errorf("failed to initialize the hmac external identity link signature key during startup: %w", err)
+	}
+
+	if p.keys.userAuditHMAC, err = p.getHMACUserAudit(ctx); err != nil {
+		return fmt.Errorf("failed to initialize the hmac user audit key during startup: %w", err)
 	}
 
 	return nil

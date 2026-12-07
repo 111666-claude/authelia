@@ -1053,6 +1053,7 @@ func testAdminRoutesElevation() []string {
 
 func testAdminRoutesUsers() []string {
 	return []string{
+		"GET /api/admin/user-audit",
 		"GET /api/admin/user-fields",
 		"GET /api/admin/users",
 		"POST /api/admin/users",

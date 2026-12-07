@@ -1081,7 +1081,61 @@ func newStorageLogsCmd(ctx *CmdCtx) (cmd *cobra.Command) {
 
 	cmd.AddCommand(
 		newStorageLogsAuthCmd(ctx),
+		newStorageLogsUserAuditCmd(ctx),
 	)
+
+	return cmd
+}
+
+func newStorageLogsUserAuditCmd(ctx *CmdCtx) (cmd *cobra.Command) {
+	cmd = &cobra.Command{
+		Use:               storageLogsUserAudit,
+		Short:             cmdAutheliaStorageLogsUserAuditShort,
+		Long:              cmdAutheliaStorageLogsUserAuditLong,
+		Args:              cobra.NoArgs,
+		DisableAutoGenTag: true,
+	}
+
+	cmd.AddCommand(
+		newStorageLogsUserAuditPruneCmd(ctx),
+		newStorageLogsUserAuditStatsCmd(ctx),
+	)
+
+	return cmd
+}
+
+func newStorageLogsUserAuditPruneCmd(ctx *CmdCtx) (cmd *cobra.Command) {
+	cmd = &cobra.Command{
+		Use:               storageLogsUserAuditPrune,
+		Short:             cmdAutheliaStorageLogsUserAuditPruneShort,
+		Long:              cmdAutheliaStorageLogsUserAuditPruneLong,
+		Example:           cmdAutheliaStorageLogsUserAuditPruneExample,
+		RunE:              ctx.StorageLogsUserAuditPruneRunE,
+		Args:              cobra.NoArgs,
+		DisableAutoGenTag: true,
+	}
+
+	cmd.Flags().String(cmdFlagLogsOlderThan, "", "Delete audit logs older than this duration (e.g., 90d, 6M, 1y)")
+	cmd.Flags().Int(cmdFlagLogsBatchSize, 20000, "Number of records to delete per batch (prevents long-running commands)")
+	cmd.Flags().Bool(cmdFlagLogsDryRun, false, "Show what would be deleted without actually deleting")
+
+	if err := cmd.MarkFlagRequired(cmdFlagLogsOlderThan); err != nil {
+		panic(err)
+	}
+
+	return cmd
+}
+
+func newStorageLogsUserAuditStatsCmd(ctx *CmdCtx) (cmd *cobra.Command) {
+	cmd = &cobra.Command{
+		Use:               storageLogsUserAuditStats,
+		Short:             cmdAutheliaStorageLogsUserAuditStatsShort,
+		Long:              cmdAutheliaStorageLogsUserAuditStatsLong,
+		Example:           cmdAutheliaStorageLogsUserAuditStatsExample,
+		RunE:              ctx.StorageLogsUserAuditStatsRunE,
+		Args:              cobra.NoArgs,
+		DisableAutoGenTag: true,
+	}
 
 	return cmd
 }

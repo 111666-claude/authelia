@@ -125,6 +125,12 @@ func NewPostgreSQLProvider(config *schema.Configuration, caCertPool *x509.CertPo
 	provider.sqlSelectTotalMinMaxAuthenticationLogs = provider.db.Rebind(provider.sqlSelectTotalMinMaxAuthenticationLogs)
 	provider.sqlDeleteAuthenticationLogsBatch = provider.db.Rebind(provider.sqlDeleteAuthenticationLogsBatch)
 
+	provider.sqlInsertUserAuditEvent = provider.db.Rebind(provider.sqlInsertUserAuditEvent)
+	provider.sqlAnonymizeUserAuditEventsByTarget = provider.db.Rebind(provider.sqlAnonymizeUserAuditEventsByTarget)
+	provider.sqlDeleteUserAuditEventsBatch = provider.db.Rebind(provider.sqlDeleteUserAuditEventsBatch)
+	provider.sqlSelectTotalMinMaxUserAuditEvents = provider.db.Rebind(provider.sqlSelectTotalMinMaxUserAuditEvents)
+	provider.sqlSelectUserAuditEventsStats = provider.db.Rebind(provider.sqlSelectUserAuditEventsStats)
+
 	provider.sqlInsertBannedUser = provider.db.Rebind(provider.sqlInsertBannedUser)
 	provider.sqlSelectBannedUser = provider.db.Rebind(provider.sqlSelectBannedUser)
 	provider.sqlSelectBannedUserByID = provider.db.Rebind(provider.sqlSelectBannedUserByID)

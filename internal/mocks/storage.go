@@ -64,6 +64,34 @@ func (mr *MockStorageMockRecorder) AppendAuthenticationLog(ctx, attempt any) *go
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AppendAuthenticationLog", reflect.TypeOf((*MockStorage)(nil).AppendAuthenticationLog), ctx, attempt)
 }
 
+// AppendUserAuditEvents mocks base method.
+func (m *MockStorage) AppendUserAuditEvents(ctx context.Context, events []model.UserAuditEvent) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "AppendUserAuditEvents", ctx, events)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// AppendUserAuditEvents indicates an expected call of AppendUserAuditEvents.
+func (mr *MockStorageMockRecorder) AppendUserAuditEvents(ctx, events any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AppendUserAuditEvents", reflect.TypeOf((*MockStorage)(nil).AppendUserAuditEvents), ctx, events)
+}
+
+// AnonymizeUserAuditEventsByTarget mocks base method.
+func (m *MockStorage) AnonymizeUserAuditEventsByTarget(ctx context.Context, target string) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "AnonymizeUserAuditEventsByTarget", ctx, target)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// AnonymizeUserAuditEventsByTarget indicates an expected call of AnonymizeUserAuditEventsByTarget.
+func (mr *MockStorageMockRecorder) AnonymizeUserAuditEventsByTarget(ctx, target any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AnonymizeUserAuditEventsByTarget", reflect.TypeOf((*MockStorage)(nil).AnonymizeUserAuditEventsByTarget), ctx, target)
+}
+
 // BeginTX mocks base method.
 func (m *MockStorage) BeginTX(ctx context.Context) (context.Context, error) {
 	m.ctrl.T.Helper()
@@ -550,6 +578,36 @@ func (m *MockStorage) GetAuthenticationLogsStats(ctx context.Context) (*storage.
 func (mr *MockStorageMockRecorder) GetAuthenticationLogsStats(ctx any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAuthenticationLogsStats", reflect.TypeOf((*MockStorage)(nil).GetAuthenticationLogsStats), ctx)
+}
+
+// GetUserAuditEventsPrunePreview mocks base method.
+func (m *MockStorage) GetUserAuditEventsPrunePreview(ctx context.Context, cutoffDuration time.Duration) (*storage.DeleteAuthLogStats, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUserAuditEventsPrunePreview", ctx, cutoffDuration)
+	ret0, _ := ret[0].(*storage.DeleteAuthLogStats)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserAuditEventsPrunePreview indicates an expected call of GetUserAuditEventsPrunePreview.
+func (mr *MockStorageMockRecorder) GetUserAuditEventsPrunePreview(ctx, cutoffDuration any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserAuditEventsPrunePreview", reflect.TypeOf((*MockStorage)(nil).GetUserAuditEventsPrunePreview), ctx, cutoffDuration)
+}
+
+// GetUserAuditEventsStats mocks base method.
+func (m *MockStorage) GetUserAuditEventsStats(ctx context.Context) (*storage.DeleteAuthLogStats, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetUserAuditEventsStats", ctx)
+	ret0, _ := ret[0].(*storage.DeleteAuthLogStats)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserAuditEventsStats indicates an expected call of GetUserAuditEventsStats.
+func (mr *MockStorageMockRecorder) GetUserAuditEventsStats(ctx any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserAuditEventsStats", reflect.TypeOf((*MockStorage)(nil).GetUserAuditEventsStats), ctx)
 }
 
 // LoadAllUserInfoAndMetadata mocks base method.
@@ -1145,6 +1203,21 @@ func (m *MockStorage) LoadUserOpaqueIdentifierBySignature(ctx context.Context, s
 	return ret0, ret1
 }
 
+// LoadUserAuditEvents mocks base method.
+func (m *MockStorage) LoadUserAuditEvents(ctx context.Context, filter model.UserAuditEventFilter) ([]model.UserAuditEvent, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "LoadUserAuditEvents", ctx, filter)
+	ret0, _ := ret[0].([]model.UserAuditEvent)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// LoadUserAuditEvents indicates an expected call of LoadUserAuditEvents.
+func (mr *MockStorageMockRecorder) LoadUserAuditEvents(ctx, filter any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoadUserAuditEvents", reflect.TypeOf((*MockStorage)(nil).LoadUserAuditEvents), ctx, filter)
+}
+
 // LoadUserOpaqueIdentifierBySignature indicates an expected call of LoadUserOpaqueIdentifierBySignature.
 func (mr *MockStorageMockRecorder) LoadUserOpaqueIdentifierBySignature(ctx, service, sectorID, username any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
@@ -1269,6 +1342,21 @@ func (m *MockStorage) PruneAuthenticationLogs(ctx context.Context, cutoffDuratio
 func (mr *MockStorageMockRecorder) PruneAuthenticationLogs(ctx, cutoffDuration, batchSize any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PruneAuthenticationLogs", reflect.TypeOf((*MockStorage)(nil).PruneAuthenticationLogs), ctx, cutoffDuration, batchSize)
+}
+
+// PruneUserAuditEvents mocks base method.
+func (m *MockStorage) PruneUserAuditEvents(ctx context.Context, cutoffDuration time.Duration, batchSize int) (*storage.DeleteAuthLogResults, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "PruneUserAuditEvents", ctx, cutoffDuration, batchSize)
+	ret0, _ := ret[0].(*storage.DeleteAuthLogResults)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PruneUserAuditEvents indicates an expected call of PruneUserAuditEvents.
+func (mr *MockStorageMockRecorder) PruneUserAuditEvents(ctx, cutoffDuration, batchSize any) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PruneUserAuditEvents", reflect.TypeOf((*MockStorage)(nil).PruneUserAuditEvents), ctx, cutoffDuration, batchSize)
 }
 
 // ReplaceRecoveryCodesByUsername mocks base method.
